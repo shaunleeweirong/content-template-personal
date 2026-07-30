@@ -1,0 +1,125 @@
+<title>AI Daily — Card Grid — July 30, 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --paper: #f6f7fb; --ink: #0f172a; --muted: #64748b; --line: #e6e9f2;
+    --brand: #4f46e5; --brand2: #7c3aed;
+    --model: #059669; --model-bg: #ecfdf5; --model-ln: #a7f3d0;
+    --product: #4338ca; --product-bg: #eef2ff; --product-ln: #c7d2fe;
+    --policy: #b45309; --policy-bg: #fffbeb; --policy-ln: #fde68a;
+    --safety: #be123c; --safety-bg: #fff1f2; --safety-ln: #fecdd3;
+    --biz: #1d4ed8; --biz-bg: #eff6ff; --biz-ln: #bfdbfe;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #7b8496; display: flex; justify-content: center; padding: 24px; -webkit-font-smoothing: antialiased; }
+  .canvas { width: 1080px; height: 1350px; background: var(--paper);
+    position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+  .header { background: linear-gradient(120deg,var(--brand),var(--brand2)); color: #fff; padding: 34px 46px 30px; }
+  .eyebrow { display: flex; justify-content: space-between; align-items: center;
+    font-size: 16px; letter-spacing: 2px; font-weight: 800; text-transform: uppercase; opacity: .92; }
+  h1 { font-size: 58px; font-weight: 850; line-height: 1.0; letter-spacing: -1.2px; margin-top: 14px; }
+  .sub { font-size: 20.5px; margin-top: 11px; font-weight: 500; opacity: .92; }
+  .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 20px; }
+  .kpi { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); border-radius: 12px; padding: 11px 14px; }
+  .kpi .v { font-size: 22px; font-weight: 850; color: #fff; letter-spacing: -.5px; }
+  .kpi .l { font-size: 12.5px; color: rgba(255,255,255,.82); margin-top: 2px; font-weight: 600; }
+
+  .grid { padding: 26px 32px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; align-content: space-between; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; border-top: 4px solid var(--line);
+    box-shadow: 0 3px 14px rgba(15,23,42,.05); display: flex; flex-direction: column; }
+  .card.model { border-top-color: var(--model); } .card.product { border-top-color: var(--product); }
+  .card.policy { border-top-color: var(--policy); } .card.safety { border-top-color: var(--safety); } .card.biz { border-top-color: var(--biz); }
+  .card .content { margin: 10px 0 14px; }
+  .card .foot { padding-top: 13px; border-top: 1px dashed var(--line);
+    font-size: 15.5px; color: var(--muted); line-height: 1.36; }
+  .card .foot b { color: #334155; font-weight: 800; }
+  .card .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .pill { font-size: 12.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 11px; border-radius: 999px; border: 1px solid; }
+  .pill.model { color: var(--model); background: var(--model-bg); border-color: var(--model-ln); }
+  .pill.product { color: var(--product); background: var(--product-bg); border-color: var(--product-ln); }
+  .pill.policy { color: var(--policy); background: var(--policy-bg); border-color: var(--policy-ln); }
+  .pill.safety { color: var(--safety); background: var(--safety-bg); border-color: var(--safety-ln); }
+  .pill.biz { color: var(--biz); background: var(--biz-bg); border-color: var(--biz-ln); }
+  .card .src { font-size: 14px; color: var(--muted); font-weight: 700; }
+  .card h2 { font-size: 23px; font-weight: 800; color: var(--ink); line-height: 1.2; letter-spacing: -.3px; }
+  .card p { font-size: 17.5px; color: #475569; line-height: 1.45; margin-top: 10px; }
+  .card p b { color: var(--ink); font-weight: 700; }
+
+  .board { margin: 6px 32px 0; background: var(--ink); color: #fff; border-radius: 16px; padding: 22px 24px;
+    display: grid; grid-template-columns: auto repeat(3,1fr); align-items: center; gap: 18px; }
+  .board .bt { font-size: 15px; font-weight: 800; line-height: 1.15; letter-spacing: .5px; }
+  .board .bt span { color: #a5b4fc; display: block; font-size: 12.5px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+  .lb .l { font-size: 12.5px; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .lb .v { font-size: 18px; color: #fff; font-weight: 800; margin-top: 2px; letter-spacing: -.2px; }
+  .lb .n { font-size: 14px; color: #6ee7b7; font-weight: 700; margin-top: 1px; }
+
+  .footer { margin-top: auto; padding: 16px 46px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 14.5px; color: var(--muted); font-weight: 600; }
+  .footer .b { color: var(--brand); font-weight: 800; letter-spacing: .5px; }
+</style>
+<div class="canvas">
+  <div class="header">
+    <div class="eyebrow"><span>AI Daily</span><span>Thursday · Jul 30, 2026</span></div>
+    <h1>6 stories moving AI today</h1>
+    <div class="sub">Model launches, policy shifts and the money behind them.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">61</div><div class="l">Opus 5 AA score</div></div>
+      <div class="kpi"><div class="v">$250B</div><div class="l">Nvidia→OpenAI backing</div></div>
+      <div class="kpi"><div class="v">37%</div><div class="l">AWS YoY growth</div></div>
+      <div class="kpi"><div class="v">$11.4B</div><div class="l">EU AI compute plan</div></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card model">
+      <div class="top"><span class="pill model">Model</span><span class="src">Anthropic · Jul 24</span></div>
+      <div class="content"><h2>Claude Opus 5 takes #1 at half the price</h2>
+      <p>Tops the Intelligence Index at <b>61</b>; priced at <b>$5/$25</b> per-M — half of Fable 5's rate.</p></div>
+      <div class="foot"><b>Why it matters:</b> intelligence lead now comes with a price cut, pressuring rivals on both axes.</div>
+    </div>
+    <div class="card product">
+      <div class="top"><span class="pill product">Product</span><span class="src">Google DeepMind · Jul 30</span></div>
+      <div class="content"><h2>Gemini Robotics 2 controls full humanoids</h2>
+      <p>Three-model suite drives robots feet-to-fingertips; on-device model adapts to new bodies in <b>hours</b>.</p></div>
+      <div class="foot"><b>Why it matters:</b> a concrete step from tabletop demos toward general-purpose humanoids.</div>
+    </div>
+    <div class="card biz">
+      <div class="top"><span class="pill biz">Business</span><span class="src">WSJ/Reuters · Jul 26</span></div>
+      <div class="content"><h2>Nvidia backstops ~$250B of OpenAI debt</h2>
+      <p>Tied to a <b>10-gigawatt</b> Ohio site; reignites "circular AI financing" concerns.</p></div>
+      <div class="foot"><b>Why it matters:</b> vendor-financed AI infra keeps scaling up, testing real demand.</div>
+    </div>
+    <div class="card biz">
+      <div class="top"><span class="pill biz">Business</span><span class="src">Amazon · Jul 30</span></div>
+      <div class="content"><h2>AWS grows 37% — fastest in 18 quarters</h2>
+      <p>Revenue <b>$42.2B</b>; AI and chips businesses each top <b>$25B</b> run-rate.</p></div>
+      <div class="foot"><b>Why it matters:</b> the AI capex cycle is converting into real cloud revenue.</div>
+    </div>
+    <div class="card policy">
+      <div class="top"><span class="pill policy">Policy</span><span class="src">European Commission</span></div>
+      <div class="content"><h2>EU opens €10B tender for AI Gigafactories</h2>
+      <p>Up to <b>7 sites</b>; aims to draw <b>$11.4B</b> public plus ~2x private funds.</p></div>
+      <div class="foot"><b>Why it matters:</b> Europe's most concrete bid yet to close the compute gap.</div>
+    </div>
+    <div class="card safety">
+      <div class="top"><span class="pill safety">Safety</span><span class="src">xAI · ~Jul 29</span></div>
+      <div class="content"><h2>xAI sues Minnesota over deepfake law</h2>
+      <p>Calls the non-consensual image-gen ban an overbroad <b>speech restriction</b>.</p></div>
+      <div class="foot"><b>Why it matters:</b> a leading lab is now testing state deepfake law in court.</div>
+    </div>
+  </div>
+
+  <div class="board">
+    <div class="bt"><span>Leaders · Jul 2026</span>Who's #1<br>right now</div>
+    <div class="lb"><div class="l">Coding</div><div class="v">Claude Opus 5</div><div class="n">SWE-bench 96.0%</div></div>
+    <div class="lb"><div class="l">Science</div><div class="v">Gemini 3.1 Pro</div><div class="n">GPQA 94.3%</div></div>
+    <div class="lb"><div class="l">Computer use</div><div class="v">Claude Fable 5</div><div class="n">OSWorld ~85%</div></div>
+  </div>
+
+  <div class="footer">
+    <span class="b">AI Daily — automated infographic</span>
+    <span>Compiled from AI-news trackers · verify before high-stakes use</span>
+  </div>
+</div>

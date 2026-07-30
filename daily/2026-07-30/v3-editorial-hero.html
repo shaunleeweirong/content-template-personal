@@ -1,0 +1,135 @@
+<title>AI Frontier Report — July 30, 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #0b1220; --navy2: #131c30; --ink: #0f172a; --paper: #f4f6fb;
+    --gold: #f5b301; --muted: #64748b; --line: #e2e8f0;
+    --model: #16a34a; --model-bg: #ecfdf3; --model-ln: #bbf7d0; --model-ink: #14532d;
+    --product: #4338ca; --product-bg: #eef2ff; --product-ln: #c7d2fe; --product-ink: #312e81;
+    --policy: #d97706; --policy-bg: #fffbeb; --policy-ln: #fde68a; --policy-ink: #7c2d12;
+    --safety: #dc2626; --safety-bg: #fef2f2; --safety-ln: #fecaca; --safety-ink: #7f1d1d;
+    --biz: #2563eb; --biz-bg: #eff6ff; --biz-ln: #bfdbfe; --biz-ink: #1e3a8a;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #7b8496; display: flex; justify-content: center; padding: 24px; -webkit-font-smoothing: antialiased; }
+  .canvas { width: 1080px; height: 1350px; background: var(--paper);
+    position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+  .header { background: linear-gradient(160deg,var(--navy),var(--navy2)); color: #fff; padding: 30px 44px 26px; }
+  .eyebrow { display: flex; justify-content: space-between; align-items: center;
+    font-size: 17.5px; letter-spacing: 1.5px; font-weight: 700; text-transform: uppercase; }
+  .eyebrow .k { color: #93c5fd; }
+  .eyebrow .d { color: #94a3b8; font-weight: 600; }
+  h1 { font-size: 54px; font-weight: 800; line-height: 1.04; margin-top: 14px; letter-spacing: -1px; }
+  h1 .hi { color: var(--gold); }
+  .sub { font-size: 20.5px; color: #cbd5e1; margin-top: 10px; font-weight: 500; }
+  .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 20px; }
+  .kpi { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 11px 14px; }
+  .kpi .v { font-size: 24.5px; font-weight: 800; color: #fff; letter-spacing: -.5px; }
+  .kpi .v.g { color: #4ade80; } .kpi .v.gold { color: var(--gold); }
+  .kpi .l { font-size: 14px; color: #9fb0c9; margin-top: 3px; font-weight: 600; }
+
+  /* Hero */
+  .hero { margin: 0 44px; background: #fff; border: 1.5px solid var(--line); border-left: 6px solid var(--model);
+    border-radius: 14px; padding: 18px 22px; }
+  .hero .lead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .tag { font-size: 12.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; }
+  .tag.model { color: var(--model-ink); background: var(--model-bg); border: 1px solid var(--model-ln); }
+  .lead .story-of { font-size: 14px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .lead .src { margin-left: auto; font-size: 14.5px; color: var(--muted); font-weight: 700; }
+  .hero h2 { font-size: 32px; font-weight: 850; color: var(--ink); line-height: 1.1; letter-spacing: -.6px; }
+  .hero p { font-size: 18px; color: #334155; line-height: 1.44; margin-top: 8px; }
+  .hero p b { color: var(--ink); }
+  .hero .trio { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 14px; }
+  .hero .trio .chip { background: var(--model-bg); border: 1px solid var(--model-ln); border-radius: 10px; padding: 11px 13px; }
+  .hero .trio .chip b { display: block; font-size: 15.5px; color: var(--model-ink); font-weight: 800; }
+  .hero .trio .chip span { font-size: 13px; color: var(--muted); }
+  .hero .why { margin-top: 14px; padding-top: 13px; border-top: 1px dashed var(--line);
+    font-size: 16.5px; color: var(--muted); font-weight: 600; }
+  .hero .why b { color: var(--model-ink); font-weight: 800; }
+
+  /* Leaderboard */
+  .board { margin: 22px 44px 0; }
+  .board .bh { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .board .row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .lb { border: 1.5px solid var(--line); border-radius: 12px; padding: 17px 18px; background: #fff; }
+  .lb .l { font-size: 14px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .lb .v { font-size: 22px; font-weight: 850; color: var(--ink); margin-top: 2px; letter-spacing: -.4px; }
+  .lb .n { font-size: 14.5px; color: var(--model); font-weight: 800; margin-top: 1px; }
+  .lb.mid { border-color: var(--model-ln); background: var(--model-bg); }
+
+  /* Secondary stories */
+  .more { margin: 22px 44px 18px; flex: 1; display: flex; flex-direction: column; }
+  .more .mh { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .more .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; flex: 1; align-content: space-between; }
+  .item { padding: 17px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+  .dot { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); margin-top: 7px; }
+  .dot.model { background: var(--model); } .dot.product { background: var(--product); }
+  .dot.policy { background: var(--policy); } .dot.safety { background: var(--safety); } .dot.biz { background: var(--biz); }
+  .item .t { font-size: 16.5px; font-weight: 750; color: var(--ink); line-height: 1.24; }
+  .item .t .mini { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+    padding: 1px 6px; border-radius: 5px; margin-right: 6px; vertical-align: 1.5px; }
+  .mini.model { color: var(--model-ink); background: var(--model-bg); }
+  .mini.product { color: var(--product-ink); background: var(--product-bg); }
+  .mini.policy { color: var(--policy-ink); background: var(--policy-bg); } .mini.safety { color: var(--safety-ink); background: var(--safety-bg); } .mini.biz { color: var(--biz-ink); background: var(--biz-bg); }
+  .item .d { font-size: 15px; color: #475569; line-height: 1.34; margin-top: 3px; }
+
+  .footer { background: var(--navy); color: #94a3b8; font-size: 14.5px; font-weight: 600;
+    padding: 13px 44px; display: flex; justify-content: space-between; align-items: center; letter-spacing: .3px; }
+  .footer .s { color: #cbd5e1; }
+</style>
+<div class="canvas">
+  <div class="header">
+    <div class="eyebrow"><span>AI Frontier Report · <span class="k">DAILY</span></span><span class="d">Thu · Jul 30, 2026</span></div>
+    <h1>The AI frontier, <span class="hi">in one page.</span></h1>
+    <div class="sub">Today's models, policy and money — ranked and fact-tagged.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="v gold">61</div><div class="l">Opus 5 AA score</div></div>
+      <div class="kpi"><div class="v">$250B</div><div class="l">Nvidia→OpenAI backing</div></div>
+      <div class="kpi"><div class="v g">37%</div><div class="l">AWS YoY growth</div></div>
+      <div class="kpi"><div class="v">$11.4B</div><div class="l">EU AI compute plan</div></div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="lead"><span class="tag model">Model</span><span class="story-of">Story of the day</span><span class="src">Anthropic · Jul 24</span></div>
+    <h2>Claude Opus 5 takes the intelligence lead — at half the price</h2>
+    <p>Anthropic's <b>Opus 5</b> tops the Artificial Analysis Intelligence Index at <b>61</b>, edging Fable 5 by a single point, while pricing at <b>$5/$25</b> per-M tokens — half of Fable 5's rate card.</p>
+    <div class="trio">
+      <div class="chip"><b>61 Index score</b><span>#1, +1 vs Fable 5</span></div>
+      <div class="chip"><b>96.0%</b><span>SWE-bench Verified</span></div>
+      <div class="chip"><b>$5 / $25</b><span>per-M tokens, half of Fable 5</span></div>
+    </div>
+    <div class="why"><b>Why it matters:</b> the intelligence lead now comes at roughly half the price — pressure on rivals from both directions at once.</div>
+  </div>
+
+  <div class="board">
+    <div class="bh">Who leads each benchmark · Jul 2026</div>
+    <div class="row">
+      <div class="lb mid"><div class="l">Coding</div><div class="v">Claude Opus 5</div><div class="n">SWE-bench 96.0%</div></div>
+      <div class="lb"><div class="l">Science</div><div class="v">Gemini 3.1 Pro</div><div class="n">GPQA 94.3%</div></div>
+      <div class="lb"><div class="l">Computer use</div><div class="v">Claude Fable 5</div><div class="n">OSWorld ~85%</div></div>
+    </div>
+  </div>
+
+  <div class="more">
+    <div class="mh">Also today</div>
+    <div class="grid">
+      <div class="item"><span class="dot product"></span><div><div class="t"><span class="mini product">Product</span>Gemini Robotics 2 controls full humanoids</div><div class="d">Whole-body VLA + ER 2 reasoning model; adapts to new robot bodies in hours.</div></div></div>
+      <div class="item"><span class="dot biz"></span><div><div class="t"><span class="mini biz">Business</span>Nvidia backstops ~$250B of OpenAI debt</div><div class="d">Tied to a 10GW Ohio site; reignites "circular AI financing" concerns.</div></div></div>
+      <div class="item"><span class="dot biz"></span><div><div class="t"><span class="mini biz">Business</span>AWS grows 37%, fastest in 18 quarters</div><div class="d">$42.2B revenue; AI and chips units each top $25B run-rate.</div></div></div>
+      <div class="item"><span class="dot policy"></span><div><div class="t"><span class="mini policy">Policy</span>EU opens €10B tender for AI Gigafactories</div><div class="d">Up to 7 sites; aims to draw $11.4B public plus ~2x private funds.</div></div></div>
+      <div class="item"><span class="dot safety"></span><div><div class="t"><span class="mini safety">Safety</span>xAI sues Minnesota over deepfake law</div><div class="d">Calls the non-consensual image-gen ban an overbroad speech restriction.</div></div></div>
+      <div class="item"><span class="dot biz"></span><div><div class="t"><span class="mini biz">Business</span>Nscale acquires Anyscale for $1.65B</div><div class="d">Ray framework's commercial steward joins the London AI-cloud firm.</div></div></div>
+      <div class="item"><span class="dot biz"></span><div><div class="t"><span class="mini biz">Business</span>SoftBank shares slide to half their peak</div><div class="d">Arm's cautious outlook clouds the Stargate financing picture. Unconfirmed magnitude.</div></div></div>
+      <div class="item"><span class="dot model"></span><div><div class="t"><span class="mini model">Model</span>GPT-5.6, Grok 4.5, Muse Spark still rolling out</div><div class="d">All three July launches continue broad availability this week.</div></div></div>
+      <div class="item"><span class="dot biz"></span><div><div class="t"><span class="mini biz">Business</span>Kling AI raises $2.8B at $18B valuation</div><div class="d">Backed by Alibaba and Tencent, in one of July's largest AI rounds.</div></div></div>
+      <div class="item"><span class="dot policy"></span><div><div class="t"><span class="mini policy">Policy</span>Senate advances a federal deepfake bill</div><div class="d">Bipartisan "digital replication right" would let people license their likeness.</div></div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="s">AI Frontier Report — automated daily infographic</span>
+    <span>Compiled from AI-news trackers · verify before high-stakes use</span>
+  </div>
+</div>

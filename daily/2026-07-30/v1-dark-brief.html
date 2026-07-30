@@ -1,0 +1,117 @@
+<title>AI Brief — July 30, 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0a0e17; --bg2: #111725; --card: #151d2e; --line: rgba(255,255,255,.08);
+    --ink: #f1f5f9; --muted: #94a3b8; --dim: #64748b;
+    --accent: #6ee7ff; --accent2: #a78bfa;
+    --model: #34d399; --product: #818cf8; --policy: #fbbf24; --safety: #f87171; --biz: #60a5fa;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #5b6472; display: flex; justify-content: center; padding: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1080px; height: 1350px; background: var(--bg);
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    background-image: radial-gradient(1200px 500px at 85% -8%, rgba(110,231,255,.10), transparent 60%),
+                      radial-gradient(900px 500px at 0% 108%, rgba(167,139,250,.12), transparent 55%);
+  }
+  .header { padding: 40px 52px 22px; }
+  .eyebrow { display: flex; justify-content: space-between; align-items: center;
+    font-size: 17.5px; letter-spacing: 2px; font-weight: 800; text-transform: uppercase; color: var(--accent); }
+  .eyebrow .date { color: var(--muted); letter-spacing: 1px; }
+  h1 { font-size: 71.5px; font-weight: 850; line-height: .98; letter-spacing: -1.5px; color: var(--ink); margin-top: 16px; }
+  h1 .g { background: linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { font-size: 20.5px; color: var(--muted); margin-top: 12px; font-weight: 500; }
+  .rule { height: 1px; background: var(--line); margin: 22px 52px 0; }
+
+  .stories { padding: 22px 52px 12px; display: flex; flex-direction: column; gap: 0; flex: 1; justify-content: space-between; }
+  .story { display: grid; grid-template-columns: 44px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .story:last-child { border-bottom: none; }
+  .num { font-size: 34.5px; font-weight: 850; color: var(--dim); line-height: 1; letter-spacing: -1px; }
+  .body .top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .tag { font-size: 12.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 6px; }
+  .tag.model { color: var(--model); background: rgba(52,211,153,.12); }
+  .tag.product { color: var(--product); background: rgba(129,140,248,.14); }
+  .tag.policy { color: var(--policy); background: rgba(251,191,36,.12); }
+  .tag.safety { color: var(--safety); background: rgba(248,113,113,.12); }
+  .tag.biz { color: var(--biz); background: rgba(96,165,250,.12); }
+  .src { font-size: 14.5px; color: var(--dim); font-weight: 600; margin-left: auto; }
+  .head { font-size: 23.5px; font-weight: 750; color: var(--ink); line-height: 1.22; letter-spacing: -.3px; }
+  .head b { color: var(--accent); font-weight: 750; }
+  .desc { font-size: 17.5px; color: var(--muted); line-height: 1.4; margin-top: 5px; }
+  .desc b { color: #cbd5e1; font-weight: 700; }
+
+  .board { margin: 4px 52px 0; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px 20px; display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .board .bt { grid-column: 1 / -1; font-size: 14px; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--accent2); margin-bottom: 4px; }
+  .lb .l { font-size: 14px; color: var(--dim); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .lb .v { font-size: 20.5px; color: var(--ink); font-weight: 800; margin-top: 2px; letter-spacing: -.3px; }
+  .lb .n { font-size: 14.5px; color: var(--model); font-weight: 700; margin-top: 1px; }
+
+  .footer { margin-top: auto; background: var(--bg2); color: var(--dim); font-size: 14.5px; font-weight: 600;
+    padding: 14px 52px; display: flex; justify-content: space-between; align-items: center; letter-spacing: .3px; }
+  .footer .b { color: var(--muted); }
+</style>
+<div class="canvas">
+  <div class="header">
+    <div class="eyebrow"><span>◆ The AI Brief · Daily</span><span class="date">Thu · Jul 30, 2026</span></div>
+    <h1>Today in <span class="g">AI</span>.</h1>
+    <div class="sub">The 6 stories that moved the frontier — models, policy &amp; money.</div>
+  </div>
+  <div class="rule"></div>
+
+  <div class="stories">
+    <div class="story"><div class="num">1</div><div class="body">
+      <div class="top"><span class="tag model">Model</span><span class="src">Anthropic · Jul 24</span></div>
+      <div class="head">Claude <b>Opus 5</b> takes #1 — at half the price</div>
+      <div class="desc">Tops the Intelligence Index at <b>61</b>, edging Fable 5 by 1 point and GPT-5.6 Sol by 2, while pricing at <b>$5/$25</b> per-M — half of Fable 5's rate card.</div>
+    </div></div>
+
+    <div class="story"><div class="num">2</div><div class="body">
+      <div class="top"><span class="tag product">Product</span><span class="src">Google DeepMind · Jul 30</span></div>
+      <div class="head">Gemini Robotics 2 gives humanoids <b>whole-body</b> control</div>
+      <div class="desc">Three-model suite — VLA, embodied-reasoning <b>ER 2</b>, and an on-device model — drives full humanoids feet-to-fingertips, adapting to a new robot body in <b>hours</b>.</div>
+    </div></div>
+
+    <div class="story"><div class="num">3</div><div class="body">
+      <div class="top"><span class="tag biz">Business</span><span class="src">WSJ/Reuters · Jul 26</span></div>
+      <div class="head">Nvidia backstops <b>~$250B</b> of OpenAI's Ohio buildout</div>
+      <div class="desc">Financing tied to a <b>10-gigawatt</b> data center, developed with SoftBank's energy arm, reignites "circular AI financing" concerns across the industry.</div>
+    </div></div>
+
+    <div class="story"><div class="num">4</div><div class="body">
+      <div class="top"><span class="tag biz">Business</span><span class="src">Amazon · Jul 30</span></div>
+      <div class="head">AWS grows <b>37%</b> — fastest in 18 quarters</div>
+      <div class="desc">Revenue hit <b>$42.2B</b> at a 39.4% margin; AI and chips businesses each cleared <b>$25B</b> run-rate, CEO Andy Jassy says.</div>
+    </div></div>
+
+    <div class="story"><div class="num">5</div><div class="body">
+      <div class="top"><span class="tag policy">Policy</span><span class="src">European Commission</span></div>
+      <div class="head">EU opens <b>€10B</b> tender for 7 AI Gigafactories</div>
+      <div class="desc">Aims to draw <b>$11.4B</b> in public money plus ~2x private funds for €30B+ total; call closes <b>Nov 12</b>, awards early 2027.</div>
+    </div></div>
+
+    <div class="story"><div class="num">6</div><div class="body">
+      <div class="top"><span class="tag safety">Safety</span><span class="src">xAI · ~Jul 29</span></div>
+      <div class="head">xAI sues Minnesota over its <b>deepfake law</b></div>
+      <div class="desc">Argues the state's non-consensual image-generation ban is an overbroad, content-based speech restriction that chills legitimate uses.</div>
+    </div></div>
+  </div>
+
+  <div class="board">
+    <div class="bt">Benchmark leaders · Jul 2026</div>
+    <div class="lb"><div class="l">Coding</div><div class="v">Claude Opus 5</div><div class="n">SWE-bench 96.0%</div></div>
+    <div class="lb"><div class="l">Science</div><div class="v">Gemini 3.1 Pro</div><div class="n">GPQA 94.3%</div></div>
+    <div class="lb"><div class="l">Computer use</div><div class="v">Claude Fable 5</div><div class="n">OSWorld ~85%</div></div>
+  </div>
+
+  <div class="footer">
+    <span class="b">◆ The AI Brief — automated daily</span>
+    <span>Compiled from AI-news trackers · verify before high-stakes use</span>
+  </div>
+</div>
