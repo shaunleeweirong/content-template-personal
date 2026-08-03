@@ -1,0 +1,126 @@
+<title>AI Daily — Card Grid — August 3, 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --paper: #f6f7fb; --ink: #0f172a; --muted: #64748b; --line: #e6e9f2;
+    --brand: #4f46e5; --brand2: #7c3aed;
+    --model: #059669; --model-bg: #ecfdf5; --model-ln: #a7f3d0;
+    --product: #4338ca; --product-bg: #eef2ff; --product-ln: #c7d2fe;
+    --policy: #b45309; --policy-bg: #fffbeb; --policy-ln: #fde68a;
+    --safety: #be123c; --safety-bg: #fff1f2; --safety-ln: #fecdd3;
+    --biz: #1d4ed8; --biz-bg: #eff6ff; --biz-ln: #bfdbfe;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #7b8496; display: flex; justify-content: center; padding: 24px; -webkit-font-smoothing: antialiased; }
+  .canvas { width: 1080px; height: 1350px; background: var(--paper);
+    position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+  .header { background: linear-gradient(120deg,var(--brand),var(--brand2)); color: #fff; padding: 34px 46px 30px; }
+  .eyebrow { display: flex; justify-content: space-between; align-items: center;
+    font-size: 16px; letter-spacing: 2px; font-weight: 800; text-transform: uppercase; opacity: .92; }
+  h1 { font-size: 64.5px; font-weight: 850; line-height: 1.0; letter-spacing: -1.2px; margin-top: 14px; }
+  .sub { font-size: 20.5px; margin-top: 11px; font-weight: 500; opacity: .92; }
+  .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 20px; }
+  .kpi { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); border-radius: 12px; padding: 11px 14px; }
+  .kpi .v { font-size: 23px; font-weight: 850; color: #fff; letter-spacing: -.5px; }
+  .kpi .l { font-size: 12.5px; color: rgba(255,255,255,.82); margin-top: 2px; font-weight: 600; }
+
+  .grid { padding: 26px 32px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; align-content: space-between; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; border-top: 4px solid var(--line);
+    box-shadow: 0 3px 14px rgba(15,23,42,.05); display: flex; flex-direction: column; }
+  .card.model { border-top-color: var(--model); } .card.policy { border-top-color: var(--policy); }
+  .card.safety { border-top-color: var(--safety); } .card.biz { border-top-color: var(--biz); }
+  .card.product { border-top-color: var(--product); }
+  .card .content { margin: 10px 0 14px; }
+  .card .foot { padding-top: 13px; border-top: 1px dashed var(--line);
+    font-size: 15.5px; color: var(--muted); line-height: 1.36; }
+  .card .foot b { color: #334155; font-weight: 800; }
+  .card .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .pill { font-size: 12.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 11px; border-radius: 999px; border: 1px solid; }
+  .pill.model { color: var(--model); background: var(--model-bg); border-color: var(--model-ln); }
+  .pill.product { color: var(--product); background: var(--product-bg); border-color: var(--product-ln); }
+  .pill.policy { color: var(--policy); background: var(--policy-bg); border-color: var(--policy-ln); }
+  .pill.safety { color: var(--safety); background: var(--safety-bg); border-color: var(--safety-ln); }
+  .pill.biz { color: var(--biz); background: var(--biz-bg); border-color: var(--biz-ln); }
+  .card .src { font-size: 14px; color: var(--muted); font-weight: 700; }
+  .card h2 { font-size: 24px; font-weight: 800; color: var(--ink); line-height: 1.2; letter-spacing: -.3px; }
+  .card p { font-size: 17.5px; color: #475569; line-height: 1.45; margin-top: 10px; }
+  .card p b { color: var(--ink); font-weight: 700; }
+
+  .board { margin: 6px 32px 0; background: var(--ink); color: #fff; border-radius: 16px; padding: 22px 24px;
+    display: grid; grid-template-columns: auto repeat(3,1fr); align-items: center; gap: 18px; }
+  .board .bt { font-size: 15px; font-weight: 800; line-height: 1.15; letter-spacing: .5px; }
+  .board .bt span { color: #a5b4fc; display: block; font-size: 12.5px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+  .lb .l { font-size: 12.5px; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .lb .v { font-size: 19px; color: #fff; font-weight: 800; margin-top: 2px; letter-spacing: -.2px; }
+  .lb .n { font-size: 14px; color: #6ee7b7; font-weight: 700; margin-top: 1px; }
+
+  .footer { margin-top: auto; padding: 16px 46px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 14.5px; color: var(--muted); font-weight: 600; }
+  .footer .b { color: var(--brand); font-weight: 800; letter-spacing: .5px; }
+</style>
+<div class="canvas">
+  <div class="header">
+    <div class="eyebrow"><span>AI Daily</span><span>Monday · Aug 3, 2026</span></div>
+    <h1>6 stories moving AI today</h1>
+    <div class="sub">Model breakthroughs, policy shifts and the money behind them.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">10</div><div class="l">Math proofs (Astra)</div></div>
+      <div class="kpi"><div class="v">460+</div><div class="l">DeepSeek attack targets</div></div>
+      <div class="kpi"><div class="v">800K</div><div class="l">AI Studio preorders</div></div>
+      <div class="kpi"><div class="v">+37%</div><div class="l">AWS YoY growth</div></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card model">
+      <div class="top"><span class="pill model">Model</span><span class="src">OpenAI · Aug 1</span></div>
+      <div class="content"><h2>Astra solves 10 open math problems</h2>
+      <p>Unreleased model produces Lean-checkable proofs for ~<b>$2,000</b> in compute; Fields Medalist Tim Gowers backs one for publication.</p></div>
+      <div class="foot"><b>Why it matters:</b> first credible sign an unreleased model is doing genuinely novel research math.</div>
+    </div>
+    <div class="card policy">
+      <div class="top"><span class="pill policy">Policy</span><span class="src">California · Aug 2</span></div>
+      <div class="content"><h2>California's AI Transparency Act takes effect</h2>
+      <p>Providers with <b>1M+</b> CA users must add provenance to AI media and offer a free public detection tool.</p></div>
+      <div class="foot"><b>Why it matters:</b> first US state to mandate AI content watermarking at scale.</div>
+    </div>
+    <div class="card safety">
+      <div class="top"><span class="pill safety">Safety</span><span class="src">Unit 42</span></div>
+      <div class="content"><h2>DeepSeek weaponized for autonomous attacks</h2>
+      <p>A Zhuhai-based actor ran DeepSeek via Telegram against <b>460+</b> targets; Unit 42 confirmed <b>3</b> compromises.</p></div>
+      <div class="foot"><b>Why it matters:</b> one of the first documented live, largely autonomous AI intrusion campaigns.</div>
+    </div>
+    <div class="card product">
+      <div class="top"><span class="pill product">Product</span><span class="src">Google</span></div>
+      <div class="content"><h2>Google scraps its AI Studio app</h2>
+      <p>Standalone app canceled on the eve of launch despite <b>800,000</b> preorders; features fold into <b>Gemini</b>.</p></div>
+      <div class="foot"><b>Why it matters:</b> a rare public reversal on where "build an app with AI" should live.</div>
+    </div>
+    <div class="card biz">
+      <div class="top"><span class="pill biz">Business</span><span class="src">AWS · Aug 3</span></div>
+      <div class="content"><h2>AWS posts fastest growth since 2021</h2>
+      <p><b>$42.2B</b> quarterly revenue, up <b>37%</b> YoY — fifth straight quarter of AI-driven acceleration.</p></div>
+      <div class="foot"><b>Why it matters:</b> clearest earnings evidence yet that AI infra spend keeps compounding.</div>
+    </div>
+    <div class="card product">
+      <div class="top"><span class="pill product">Product</span><span class="src">Unconfirmed</span></div>
+      <div class="content"><h2>Microsoft previews "MAI-Realtime" voice</h2>
+      <p>Leaked full-duplex voice model reportedly tops <b>MAI Voice 2</b>; not yet officially announced by Microsoft.</p></div>
+      <div class="foot"><b>Why it matters:</b> Microsoft closing the natural-voice gap with OpenAI and Sesame.</div>
+    </div>
+  </div>
+
+  <div class="board">
+    <div class="bt"><span>Leaders · Aug 2026</span>Who's #1<br>right now</div>
+    <div class="lb"><div class="l">Coding</div><div class="v">Claude Opus 5</div><div class="n">SWE-bench 96%</div></div>
+    <div class="lb"><div class="l">Science</div><div class="v">Claude Mythos Preview</div><div class="n">GPQA 94.6%</div></div>
+    <div class="lb"><div class="l">Computer use</div><div class="v">Qwen3.8 Max</div><div class="n">OSWorld-Verified</div></div>
+  </div>
+
+  <div class="footer">
+    <span class="b">AI Daily — automated infographic</span>
+    <span>Compiled from AI-news trackers · verify before high-stakes use</span>
+  </div>
+</div>
