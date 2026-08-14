@@ -1,0 +1,126 @@
+<title>AI Daily — Card Grid — August 14, 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --paper: #f6f7fb; --ink: #0f172a; --muted: #64748b; --line: #e6e9f2;
+    --brand: #4f46e5; --brand2: #7c3aed;
+    --model: #059669; --model-bg: #ecfdf5; --model-ln: #a7f3d0;
+    --product: #4338ca; --product-bg: #eef2ff; --product-ln: #c7d2fe;
+    --policy: #b45309; --policy-bg: #fffbeb; --policy-ln: #fde68a;
+    --safety: #be123c; --safety-bg: #fff1f2; --safety-ln: #fecdd3;
+    --biz: #1d4ed8; --biz-bg: #eff6ff; --biz-ln: #bfdbfe;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #7b8496; display: flex; justify-content: center; padding: 24px; -webkit-font-smoothing: antialiased; }
+  .canvas { width: 1080px; height: 1350px; background: var(--paper);
+    position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+  .header { background: linear-gradient(120deg,var(--brand),var(--brand2)); color: #fff; padding: 34px 46px 30px; }
+  .eyebrow { display: flex; justify-content: space-between; align-items: center;
+    font-size: 16px; letter-spacing: 2px; font-weight: 800; text-transform: uppercase; opacity: .92; }
+  h1 { font-size: 64.5px; font-weight: 850; line-height: 1.0; letter-spacing: -1.2px; margin-top: 14px; }
+  .sub { font-size: 20.5px; margin-top: 11px; font-weight: 500; opacity: .92; }
+  .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 20px; }
+  .kpi { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); border-radius: 12px; padding: 11px 14px; }
+  .kpi .v { font-size: 23px; font-weight: 850; color: #fff; letter-spacing: -.5px; }
+  .kpi .l { font-size: 12.5px; color: rgba(255,255,255,.82); margin-top: 2px; font-weight: 600; }
+
+  .grid { padding: 26px 32px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; align-content: space-between; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; border-top: 4px solid var(--line);
+    box-shadow: 0 3px 14px rgba(15,23,42,.05); display: flex; flex-direction: column; }
+  .card.model { border-top-color: var(--model); } .card.product { border-top-color: var(--product); }
+  .card.policy { border-top-color: var(--policy); }
+  .card.safety { border-top-color: var(--safety); } .card.biz { border-top-color: var(--biz); }
+  .card .content { margin: 10px 0 14px; }
+  .card .foot { padding-top: 13px; border-top: 1px dashed var(--line);
+    font-size: 15.5px; color: var(--muted); line-height: 1.36; }
+  .card .foot b { color: #334155; font-weight: 800; }
+  .card .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .pill { font-size: 12.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 11px; border-radius: 999px; border: 1px solid; }
+  .pill.model { color: var(--model); background: var(--model-bg); border-color: var(--model-ln); }
+  .pill.product { color: var(--product); background: var(--product-bg); border-color: var(--product-ln); }
+  .pill.policy { color: var(--policy); background: var(--policy-bg); border-color: var(--policy-ln); }
+  .pill.safety { color: var(--safety); background: var(--safety-bg); border-color: var(--safety-ln); }
+  .pill.biz { color: var(--biz); background: var(--biz-bg); border-color: var(--biz-ln); }
+  .card .src { font-size: 14px; color: var(--muted); font-weight: 700; }
+  .card h2 { font-size: 24px; font-weight: 800; color: var(--ink); line-height: 1.2; letter-spacing: -.3px; }
+  .card p { font-size: 17.5px; color: #475569; line-height: 1.45; margin-top: 10px; }
+  .card p b { color: var(--ink); font-weight: 700; }
+
+  .board { margin: 6px 32px 0; background: var(--ink); color: #fff; border-radius: 16px; padding: 22px 24px;
+    display: grid; grid-template-columns: auto repeat(3,1fr); align-items: center; gap: 18px; }
+  .board .bt { font-size: 15px; font-weight: 800; line-height: 1.15; letter-spacing: .5px; }
+  .board .bt span { color: #a5b4fc; display: block; font-size: 12.5px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+  .lb .l { font-size: 12.5px; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .lb .v { font-size: 19px; color: #fff; font-weight: 800; margin-top: 2px; letter-spacing: -.2px; }
+  .lb .n { font-size: 14px; color: #6ee7b7; font-weight: 700; margin-top: 1px; }
+
+  .footer { margin-top: auto; padding: 16px 46px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 14.5px; color: var(--muted); font-weight: 600; }
+  .footer .b { color: var(--brand); font-weight: 800; letter-spacing: .5px; }
+</style>
+<div class="canvas">
+  <div class="header">
+    <div class="eyebrow"><span>AI Daily</span><span>Friday · Aug 14, 2026</span></div>
+    <h1>6 stories moving AI today</h1>
+    <div class="sub">Mega-deals, a billion-user app, and agent guardrails.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">$60B</div><div class="l">Cursor acquisition</div></div>
+      <div class="kpi"><div class="v">1B+</div><div class="l">Gemini MAU</div></div>
+      <div class="kpi"><div class="v">96.0%</div><div class="l">Top SWE-bench</div></div>
+      <div class="kpi"><div class="v">$6B</div><div class="l">Decart bid</div></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card biz">
+      <div class="top"><span class="pill biz">Business</span><span class="src">SpaceX · Aug 14</span></div>
+      <div class="content"><h2>SpaceX closes $60B Cursor deal</h2>
+      <p>Largest venture-backed startup buyout ever — Cursor now sits inside a new <b>SpaceXAI</b> division alongside Grok.</p></div>
+      <div class="foot"><b>Why it matters:</b> a rocket company now owns a top AI coding tool — a wholly new kind of vertically integrated AI stack.</div>
+    </div>
+    <div class="card biz">
+      <div class="top"><span class="pill biz">Business</span><span class="src">Bloomberg · Aug 13</span></div>
+      <div class="content"><h2>Anthropic eyes Decart AI for $6B</h2>
+      <p>Anthropic's largest known deal talks yet, ahead of a reported <b>~$2T</b> October IPO. IPO figure is <b>unconfirmed</b>.</p></div>
+      <div class="foot"><b>Why it matters:</b> Anthropic is buying infra efficiency right before the biggest AI IPO on record.</div>
+    </div>
+    <div class="card model">
+      <div class="top"><span class="pill model">Model</span><span class="src">xAI · Aug 12</span></div>
+      <div class="content"><h2>Grok 4.6 tops a leaderboard on price</h2>
+      <p>#1 on Databricks' leaderboard, <b>1753</b> Arena ELO, at <b>$2/$6</b> per 1M tokens — well under GPT-5.6 Sol.</p></div>
+      <div class="foot"><b>Why it matters:</b> xAI is now competing on price-to-intelligence, squeezing closed-model margins.</div>
+    </div>
+    <div class="card product">
+      <div class="top"><span class="pill product">Product</span><span class="src">Google · Aug 11</span></div>
+      <div class="content"><h2>Gemini app hits 1 billion users</h2>
+      <p>Google's fastest-growing product ever, its <b>14th</b> to reach a billion — driven by Gemini Live and image gen.</p></div>
+      <div class="foot"><b>Why it matters:</b> consumer AI distribution is consolidating around a handful of billion-user apps.</div>
+    </div>
+    <div class="card safety">
+      <div class="top"><span class="pill safety">Safety</span><span class="src">OpenAI · Aug 10</span></div>
+      <div class="content"><h2>GPT-5.6-Cyber finds a real Chrome bug</h2>
+      <p>New Daybreak Blue/Red tiers gate it; the model surfaced <b>two V8 zero-days</b>, patched as CVE-2026-15903.</p></div>
+      <div class="foot"><b>Why it matters:</b> a lab is now finding real zero-days with a model it must also keep contained.</div>
+    </div>
+    <div class="card product">
+      <div class="top"><span class="pill product">Product</span><span class="src">Anthropic · Aug 14</span></div>
+      <div class="content"><h2>Claude Code's Auto Mode defaults on</h2>
+      <p>A classifier replaces manual approvals — caught <b>89%</b> of dangerous commands vs. <b>13.6%</b> for humans.</p></div>
+      <div class="foot"><b>Why it matters:</b> agent guardrails shift from "ask the human" to "trust a classifier."</div>
+    </div>
+  </div>
+
+  <div class="board">
+    <div class="bt"><span>Leaders · Aug 2026</span>Who's #1<br>right now</div>
+    <div class="lb"><div class="l">Coding</div><div class="v">Claude Opus 5</div><div class="n">SWE-bench 96.0%</div></div>
+    <div class="lb"><div class="l">Science</div><div class="v">Gemini 3.1 Pro</div><div class="n">GPQA 95.4%</div></div>
+    <div class="lb"><div class="l">Computer use</div><div class="v">Qwen3.8 Max</div><div class="n">OSWorld 86.1%</div></div>
+  </div>
+
+  <div class="footer">
+    <span class="b">AI Daily — automated infographic</span>
+    <span>Compiled from AI-news trackers · verify before high-stakes use</span>
+  </div>
+</div>

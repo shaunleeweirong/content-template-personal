@@ -1,0 +1,117 @@
+<title>AI Brief — August 14, 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0a0e17; --bg2: #111725; --card: #151d2e; --line: rgba(255,255,255,.08);
+    --ink: #f1f5f9; --muted: #94a3b8; --dim: #64748b;
+    --accent: #6ee7ff; --accent2: #a78bfa;
+    --model: #34d399; --product: #818cf8; --policy: #fbbf24; --safety: #f87171; --biz: #60a5fa;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #5b6472; display: flex; justify-content: center; padding: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1080px; height: 1350px; background: var(--bg);
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    background-image: radial-gradient(1200px 500px at 85% -8%, rgba(110,231,255,.10), transparent 60%),
+                      radial-gradient(900px 500px at 0% 108%, rgba(167,139,250,.12), transparent 55%);
+  }
+  .header { padding: 40px 52px 16px; }
+  .eyebrow { display: flex; justify-content: space-between; align-items: center;
+    font-size: 17.5px; letter-spacing: 2px; font-weight: 800; text-transform: uppercase; color: var(--accent); }
+  .eyebrow .date { color: var(--muted); letter-spacing: 1px; }
+  h1 { font-size: 71.5px; font-weight: 850; line-height: .98; letter-spacing: -1.5px; color: var(--ink); margin-top: 16px; }
+  h1 .g { background: linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { font-size: 20.5px; color: var(--muted); margin-top: 12px; font-weight: 500; }
+  .rule { height: 1px; background: var(--line); margin: 16px 52px 0; }
+
+  .stories { padding: 16px 52px 12px; display: flex; flex-direction: column; gap: 0; flex: 1; justify-content: space-between; }
+  .story { display: grid; grid-template-columns: 44px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .story:last-child { border-bottom: none; }
+  .num { font-size: 34.5px; font-weight: 850; color: var(--dim); line-height: 1; letter-spacing: -1px; }
+  .body .top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .tag { font-size: 12.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 6px; }
+  .tag.model { color: var(--model); background: rgba(52,211,153,.12); }
+  .tag.product { color: var(--product); background: rgba(129,140,248,.14); }
+  .tag.policy { color: var(--policy); background: rgba(251,191,36,.12); }
+  .tag.safety { color: var(--safety); background: rgba(248,113,113,.12); }
+  .tag.biz { color: var(--biz); background: rgba(96,165,250,.12); }
+  .src { font-size: 14.5px; color: var(--dim); font-weight: 600; margin-left: auto; }
+  .head { font-size: 23.5px; font-weight: 750; color: var(--ink); line-height: 1.22; letter-spacing: -.3px; }
+  .head b { color: var(--accent); font-weight: 750; }
+  .desc { font-size: 17.5px; color: var(--muted); line-height: 1.4; margin-top: 5px; }
+  .desc b { color: #cbd5e1; font-weight: 700; }
+
+  .board { margin: 4px 52px 0; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px 20px; display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .board .bt { grid-column: 1 / -1; font-size: 14px; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--accent2); margin-bottom: 4px; }
+  .lb .l { font-size: 14px; color: var(--dim); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .lb .v { font-size: 20.5px; color: var(--ink); font-weight: 800; margin-top: 2px; letter-spacing: -.3px; }
+  .lb .n { font-size: 14.5px; color: var(--model); font-weight: 700; margin-top: 1px; }
+
+  .footer { margin-top: auto; background: var(--bg2); color: var(--dim); font-size: 14.5px; font-weight: 600;
+    padding: 14px 52px; display: flex; justify-content: space-between; align-items: center; letter-spacing: .3px; }
+  .footer .b { color: var(--muted); }
+</style>
+<div class="canvas">
+  <div class="header">
+    <div class="eyebrow"><span>◆ The AI Brief · Daily</span><span class="date">Fri · Aug 14, 2026</span></div>
+    <h1>Today in <span class="g">AI</span>.</h1>
+    <div class="sub">The 6 stories that moved the frontier — deals, models &amp; safety.</div>
+  </div>
+  <div class="rule"></div>
+
+  <div class="stories">
+    <div class="story"><div class="num">1</div><div class="body">
+      <div class="top"><span class="tag biz">Business</span><span class="src">SpaceX · Aug 14</span></div>
+      <div class="head">SpaceX closes <b>$60B</b> acquisition of Cursor-maker Anysphere</div>
+      <div class="desc">Largest venture-backed startup buyout ever. Cursor now sits inside a new <b>SpaceXAI</b> division built to pair the coding tool with Grok's models.</div>
+    </div></div>
+
+    <div class="story"><div class="num">2</div><div class="body">
+      <div class="top"><span class="tag biz">Business</span><span class="src">Bloomberg · Aug 13</span></div>
+      <div class="head">Anthropic in talks to buy Decart AI for <b>$6B</b></div>
+      <div class="desc">Would be Anthropic's largest known deal yet, ahead of a reported <b>~$2T</b> October IPO — that IPO figure is still <b>unconfirmed</b>.</div>
+    </div></div>
+
+    <div class="story"><div class="num">3</div><div class="body">
+      <div class="top"><span class="tag model">Model</span><span class="src">xAI · Aug 12</span></div>
+      <div class="head">Grok 4.6 tops a leaderboard, undercuts rivals on <b>price</b></div>
+      <div class="desc">#1 on Databricks' leaderboard with a <b>1753</b> Arena ELO — all at just <b>$2/$6</b> per 1M tokens, well under GPT-5.6 Sol's $5/$30.</div>
+    </div></div>
+
+    <div class="story"><div class="num">4</div><div class="body">
+      <div class="top"><span class="tag product">Product</span><span class="src">Google · Aug 11</span></div>
+      <div class="head">Gemini app crosses <b>1 billion</b> monthly users</div>
+      <div class="desc">Google's fastest-growing product ever — its <b>14th</b> to hit a billion, driven by Gemini Live, image generation and iOS uptake.</div>
+    </div></div>
+
+    <div class="story"><div class="num">5</div><div class="body">
+      <div class="top"><span class="tag safety">Safety</span><span class="src">OpenAI · Aug 10</span></div>
+      <div class="head">GPT-5.6-Cyber finds a real Chrome zero-day</div>
+      <div class="desc">New Daybreak Blue/Red access tiers gate the model; it surfaced <b>two unknown V8 bugs</b>, now patched by Google as CVE-2026-15903.</div>
+    </div></div>
+
+    <div class="story"><div class="num">6</div><div class="body">
+      <div class="top"><span class="tag product">Product</span><span class="src">Anthropic · Aug 14</span></div>
+      <div class="head">Claude Code's Auto Mode goes <b>on by default</b></div>
+      <div class="desc">A classifier replaces manual tool-call approvals for Pro, Max and Team users — caught <b>89%</b> of dangerous commands vs. 13.6% for humans.</div>
+    </div></div>
+  </div>
+
+  <div class="board">
+    <div class="bt">Benchmark leaders · Aug 2026</div>
+    <div class="lb"><div class="l">Coding</div><div class="v">Claude Opus 5</div><div class="n">SWE-bench 96.0%</div></div>
+    <div class="lb"><div class="l">Science</div><div class="v">Gemini 3.1 Pro</div><div class="n">GPQA 95.4%</div></div>
+    <div class="lb"><div class="l">Computer use</div><div class="v">Qwen3.8 Max</div><div class="n">OSWorld 86.1%</div></div>
+  </div>
+
+  <div class="footer">
+    <span class="b">◆ The AI Brief — automated daily</span>
+    <span>Compiled from AI-news trackers · verify before high-stakes use</span>
+  </div>
+</div>
