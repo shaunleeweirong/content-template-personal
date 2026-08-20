@@ -1,0 +1,135 @@
+<title>AI Frontier Report — August 20, 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #0b1220; --navy2: #131c30; --ink: #0f172a; --paper: #f4f6fb;
+    --gold: #f5b301; --muted: #64748b; --line: #e2e8f0;
+    --model: #16a34a; --model-bg: #ecfdf3; --model-ln: #bbf7d0; --model-ink: #14532d;
+    --product: #4338ca; --product-bg: #eef2ff; --product-ln: #c7d2fe; --product-ink: #312e81;
+    --policy: #d97706; --policy-bg: #fffbeb; --policy-ln: #fde68a; --policy-ink: #7c2d12;
+    --safety: #dc2626; --safety-bg: #fef2f2; --safety-ln: #fecaca; --safety-ink: #7f1d1d;
+    --biz: #2563eb; --biz-bg: #eff6ff; --biz-ln: #bfdbfe; --biz-ink: #1e3a8a;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #7b8496; display: flex; justify-content: center; padding: 24px; -webkit-font-smoothing: antialiased; }
+  .canvas { width: 1080px; height: 1350px; background: var(--paper);
+    position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+  .header { background: linear-gradient(160deg,var(--navy),var(--navy2)); color: #fff; padding: 28px 44px 24px; }
+  .eyebrow { display: flex; justify-content: space-between; align-items: center;
+    font-size: 17px; letter-spacing: 1.5px; font-weight: 700; text-transform: uppercase; }
+  .eyebrow .k { color: #93c5fd; }
+  .eyebrow .d { color: #94a3b8; font-weight: 600; }
+  h1 { font-size: 54px; font-weight: 800; line-height: 1.06; margin-top: 13px; letter-spacing: -1px; }
+  h1 .hi { color: var(--gold); }
+  .sub { font-size: 20px; color: #cbd5e1; margin-top: 9px; font-weight: 500; }
+  .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 18px; }
+  .kpi { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 10px 14px; }
+  .kpi .v { font-size: 24px; font-weight: 800; color: #fff; letter-spacing: -.5px; }
+  .kpi .v.g { color: #4ade80; } .kpi .v.gold { color: var(--gold); } .kpi .v.red { color: #f87171; }
+  .kpi .l { font-size: 13px; color: #9fb0c9; margin-top: 3px; font-weight: 600; }
+
+  /* Hero */
+  .hero { margin: 0 44px; background: #fff; border: 1.5px solid var(--line); border-left: 6px solid var(--safety);
+    border-radius: 14px; padding: 17px 21px; }
+  .hero .lead { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+  .tag { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; }
+  .tag.safety { color: var(--safety-ink); background: var(--safety-bg); border: 1px solid var(--safety-ln); }
+  .lead .story-of { font-size: 13.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .lead .src { margin-left: auto; font-size: 14px; color: var(--muted); font-weight: 700; }
+  .hero h2 { font-size: 30px; font-weight: 850; color: var(--ink); line-height: 1.12; letter-spacing: -.5px; }
+  .hero p { font-size: 17.5px; color: #334155; line-height: 1.42; margin-top: 8px; }
+  .hero p b { color: var(--ink); }
+  .hero .trio { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 13px; }
+  .hero .trio .chip { background: var(--safety-bg); border: 1px solid var(--safety-ln); border-radius: 10px; padding: 10px 12px; }
+  .hero .trio .chip b { display: block; font-size: 15px; color: var(--safety-ink); font-weight: 800; }
+  .hero .trio .chip span { font-size: 12.5px; color: var(--muted); }
+  .hero .why { margin-top: 13px; padding-top: 12px; border-top: 1px dashed var(--line);
+    font-size: 16px; color: var(--muted); font-weight: 600; }
+  .hero .why b { color: var(--safety-ink); font-weight: 800; }
+
+  /* Leaderboard */
+  .board { margin: 20px 44px 0; }
+  .board .bh { font-size: 14.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .board .row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .lb { border: 1.5px solid var(--line); border-radius: 12px; padding: 16px 17px; background: #fff; }
+  .lb .l { font-size: 13.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .lb .v { font-size: 22px; font-weight: 850; color: var(--ink); margin-top: 2px; letter-spacing: -.4px; }
+  .lb .n { font-size: 14px; color: var(--model); font-weight: 800; margin-top: 1px; }
+  .lb.mid { border-color: var(--model-ln); background: var(--model-bg); }
+
+  /* Secondary stories */
+  .more { margin: 20px 44px 16px; flex: 1; display: flex; flex-direction: column; }
+  .more .mh { font-size: 14.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .more .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 20px; flex: 1; align-content: space-between; }
+  .item { padding: 22px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+  .dot { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); margin-top: 7px; }
+  .item .t { font-size: 16px; font-weight: 750; color: var(--ink); line-height: 1.24; }
+  .item .t .mini { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+    padding: 1px 6px; border-radius: 5px; margin-right: 6px; vertical-align: 1.5px; }
+  .mini.safety { color: var(--safety-ink); background: var(--safety-bg); }
+  .mini.biz { color: var(--biz-ink); background: var(--biz-bg); }
+  .mini.model { color: var(--model-ink); background: var(--model-bg); }
+  .mini.product { color: var(--product-ink); background: var(--product-bg); }
+  .mini.policy { color: var(--policy-ink); background: var(--policy-bg); }
+  .item .d { font-size: 15.5px; color: #475569; line-height: 1.32; margin-top: 3px; }
+
+  .footer { background: var(--navy); color: #94a3b8; font-size: 14.5px; font-weight: 600;
+    padding: 13px 44px; display: flex; justify-content: space-between; align-items: center; letter-spacing: .3px; }
+  .footer .s { color: #cbd5e1; }
+</style>
+<div class="canvas">
+  <div class="header">
+    <div class="eyebrow"><span>AI Frontier Report · <span class="k">DAILY</span></span><span class="d">Thu · Aug 20, 2026</span></div>
+    <h1>The AI frontier, <span class="hi">in one page.</span></h1>
+    <div class="sub">Today's safety incidents, mega-deals and the model race — ranked and fact-tagged.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="v red">7+</div><div class="l">States hit by AI-driven attacks</div></div>
+      <div class="kpi"><div class="v">$12.2B</div><div class="l">Google–Marvell stake</div></div>
+      <div class="kpi"><div class="v gold">$7.5B</div><div class="l">Stripe buys OpenRouter</div></div>
+      <div class="kpi"><div class="v g">1753</div><div class="l">Grok 4.6 Elo (GDPval-AA)</div></div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="lead"><span class="tag safety">Safety</span><span class="story-of">Story of the day</span><span class="src">CISA/FBI/NSA · Aug 19</span></div>
+    <h2>Feds confirm AI-written exploits are hitting water &amp; power plants</h2>
+    <p>Hackers are using <b>AI-generated scripts</b> to breach internet-exposed Siemens S7 controllers across <b>7+ states</b> since Jul 27 — causing pressure loss, flooding and a Minnesota <b>state of emergency</b>.</p>
+    <div class="trio">
+      <div class="chip"><b>Siemens S7 PLCs</b><span>industrial controllers targeted</span></div>
+      <div class="chip"><b>7+ states</b><span>water, energy, chemical plants</span></div>
+      <div class="chip"><b>State of emergency</b><span>declared in Minnesota</span></div>
+    </div>
+    <div class="why"><b>Why it matters:</b> the clearest government confirmation yet that AI is accelerating real intrusions on critical infrastructure.</div>
+  </div>
+
+  <div class="board">
+    <div class="bh">Who leads each benchmark · Aug 2026</div>
+    <div class="row">
+      <div class="lb mid"><div class="l">Coding</div><div class="v">GPT-5.6 Sol</div><div class="n">SWE-bench 96.2%</div></div>
+      <div class="lb"><div class="l">Science</div><div class="v">Gemini 3.1 Pro</div><div class="n">GPQA 94.3%</div></div>
+      <div class="lb"><div class="l">Computer use</div><div class="v">Qwen3.8 Max</div><div class="n">OSWorld 86.1%</div></div>
+    </div>
+  </div>
+
+  <div class="more">
+    <div class="mh">Also today</div>
+    <div class="grid">
+      <div class="item"><span class="dot" style="background:var(--safety)"></span><div><div class="t"><span class="mini safety">Safety</span>OpenAI's biggest training run stays on hold</div><div class="d">Model "Astra" may have crossed a "Critical" cyber threshold after a July Hugging Face breach.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--biz)"></span><div><div class="t"><span class="mini biz">Business</span>Google locks in $12.2B Marvell stake</div><div class="d">Rights to buy ~59M shares; could bring Marvell ~$120B revenue through FY2033.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--biz)"></span><div><div class="t"><span class="mini biz">Business</span>Stripe finalizes $7.5B OpenRouter buy</div><div class="d">5.4x markup over its $1.3B Series B three months prior; $1.5B to founders.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--model)"></span><div><div class="t"><span class="mini model">Model</span>Grok 4.6 lands just behind Opus 5</div><div class="d">1753 Elo on GDPval-AA v2, vs Opus 5's 1861. Grok 4.7 already training.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--product)"></span><div><div class="t"><span class="mini product">Product</span>Meta debuts Muse Code</div><div class="d">Terminal coding agent on Muse Spark 1.2 — challenges Anthropic &amp; OpenAI.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--policy)"></span><div><div class="t"><span class="mini policy">Policy</span>EU AI Act transparency rules now enforced</div><div class="d">Chatbots &amp; deepfakes must disclose AI use; fines up to €15M or 3% turnover.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--model)"></span><div><div class="t"><span class="mini model">Model</span>DeepSeek V4 Pro ships with 1M-token context</div><div class="d">New MoE release (0813 build) widens the open-weight field.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--model)"></span><div><div class="t"><span class="mini model">Model</span>GLM-5.3 &amp; Qwen3.8-27B added to trackers</div><div class="d">Both landed Aug 14 as the open-weight release pace keeps climbing.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--biz)"></span><div><div class="t"><span class="mini biz">Business</span>Amazon plans biggest Prime Air expansion</div><div class="d">~500 US cities/towns by end of 2026, 6x today's footprint. Unconfirmed.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--biz)"></span><div><div class="t"><span class="mini biz">Business</span>Ex-Nvidia AI chief raises &gt;$90M</div><div class="d">New physical-AI startup funding round. Unconfirmed — single source.</div></div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="s">AI Frontier Report — automated daily infographic</span>
+    <span>Compiled from AI-news trackers · verify before high-stakes use</span>
+  </div>
+</div>
