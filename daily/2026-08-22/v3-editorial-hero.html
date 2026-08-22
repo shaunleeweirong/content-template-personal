@@ -1,0 +1,135 @@
+<title>AI Frontier Report — August 22, 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #0b1220; --navy2: #131c30; --ink: #0f172a; --paper: #f4f6fb;
+    --gold: #f5b301; --muted: #64748b; --line: #e2e8f0;
+    --model: #16a34a; --model-bg: #ecfdf3; --model-ln: #bbf7d0; --model-ink: #14532d;
+    --policy: #d97706; --policy-bg: #fffbeb; --policy-ln: #fde68a; --policy-ink: #7c2d12;
+    --safety: #dc2626; --safety-bg: #fef2f2; --safety-ln: #fecaca; --safety-ink: #7f1d1d;
+    --biz: #2563eb; --biz-bg: #eff6ff; --biz-ln: #bfdbfe; --biz-ink: #1e3a8a;
+    --product: #4f46e5; --product-bg: #eef2ff; --product-ln: #c7d2fe; --product-ink: #312e81;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #7b8496; display: flex; justify-content: center; padding: 24px; -webkit-font-smoothing: antialiased; }
+  .canvas { width: 1080px; height: 1350px; background: var(--paper);
+    position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+  .header { background: linear-gradient(160deg,var(--navy),var(--navy2)); color: #fff; padding: 28px 44px 24px; }
+  .eyebrow { display: flex; justify-content: space-between; align-items: center;
+    font-size: 17px; letter-spacing: 1.5px; font-weight: 700; text-transform: uppercase; }
+  .eyebrow .k { color: #93c5fd; }
+  .eyebrow .d { color: #94a3b8; font-weight: 600; }
+  h1 { font-size: 54px; font-weight: 800; line-height: 1.05; margin-top: 13px; letter-spacing: -.9px; }
+  h1 .hi { color: var(--gold); }
+  .sub { font-size: 19.5px; color: #cbd5e1; margin-top: 9px; font-weight: 500; }
+  .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 18px; }
+  .kpi { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 10px 13px; }
+  .kpi .v { font-size: 24px; font-weight: 800; color: #fff; letter-spacing: -.5px; }
+  .kpi .v.g { color: #4ade80; } .kpi .v.gold { color: var(--gold); }
+  .kpi .l { font-size: 13px; color: #9fb0c9; margin-top: 3px; font-weight: 600; }
+
+  /* Hero */
+  .hero { margin: 0 44px; background: #fff; border: 1.5px solid var(--line); border-left: 6px solid var(--biz);
+    border-radius: 14px; padding: 17px 21px; }
+  .hero .lead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .tag { font-size: 12.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; }
+  .tag.biz { color: var(--biz-ink); background: var(--biz-bg); border: 1px solid var(--biz-ln); }
+  .lead .story-of { font-size: 14px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .lead .src { margin-left: auto; font-size: 14px; color: var(--muted); font-weight: 700; }
+  .hero h2 { font-size: 31.5px; font-weight: 850; color: var(--ink); line-height: 1.12; letter-spacing: -.5px; }
+  .hero p { font-size: 17px; color: #334155; line-height: 1.42; margin-top: 8px; }
+  .hero p b { color: var(--ink); }
+  .hero .trio { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 13px; }
+  .hero .trio .chip { background: var(--biz-bg); border: 1px solid var(--biz-ln); border-radius: 10px; padding: 10px 12px; }
+  .hero .trio .chip b { display: block; font-size: 15px; color: var(--biz-ink); font-weight: 800; }
+  .hero .trio .chip span { font-size: 12.5px; color: var(--muted); }
+  .hero .why { margin-top: 13px; padding-top: 12px; border-top: 1px dashed var(--line);
+    font-size: 16px; color: var(--muted); font-weight: 600; }
+  .hero .why b { color: var(--biz-ink); font-weight: 800; }
+
+  /* Leaderboard */
+  .board { margin: 18px 44px 0; }
+  .board .bh { font-size: 14.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+  .board .row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .lb { border: 1.5px solid var(--line); border-radius: 12px; padding: 15px 17px; background: #fff; }
+  .lb .l { font-size: 13.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .lb .v { font-size: 21.5px; font-weight: 850; color: var(--ink); margin-top: 2px; letter-spacing: -.4px; }
+  .lb .n { font-size: 14px; color: var(--model); font-weight: 800; margin-top: 1px; }
+  .lb.mid { border-color: var(--model-ln); background: var(--model-bg); }
+
+  /* Secondary stories */
+  .more { margin: 18px 44px 16px; flex: 1; display: flex; flex-direction: column; }
+  .more .mh { font-size: 14.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+  .more .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 20px; flex: 1; align-content: space-between; }
+  .item { padding: 13px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+  .dot { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); margin-top: 7px; }
+  .dot.policy { background: var(--policy); } .dot.safety { background: var(--safety); } .dot.biz { background: var(--biz); }
+  .dot.model { background: var(--model); } .dot.product { background: var(--product); }
+  .item .t { font-size: 16px; font-weight: 750; color: var(--ink); line-height: 1.24; }
+  .item .t .ttl { display: inline; }
+  .item .t .mini { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+    padding: 1px 6px; border-radius: 5px; margin-right: 6px; vertical-align: 1.5px; }
+  .mini.policy { color: var(--policy-ink); background: var(--policy-bg); } .mini.safety { color: var(--safety-ink); background: var(--safety-bg); } .mini.biz { color: var(--biz-ink); background: var(--biz-bg); }
+  .mini.model { color: var(--model-ink); background: var(--model-bg); } .mini.product { color: var(--product-ink); background: var(--product-bg); }
+  .item .d { font-size: 15.5px; color: #475569; line-height: 1.32; margin-top: 3px; }
+
+  .footer { background: var(--navy); color: #94a3b8; font-size: 14.5px; font-weight: 600;
+    padding: 12px 44px; display: flex; justify-content: space-between; align-items: center; letter-spacing: .3px; }
+  .footer .s { color: #cbd5e1; }
+</style>
+<div class="canvas">
+  <div class="header">
+    <div class="eyebrow"><span>AI Frontier Report · <span class="k">DAILY</span></span><span class="d">Sat · Aug 22, 2026</span></div>
+    <h1>The AI frontier, <span class="hi">in one page.</span></h1>
+    <div class="sub">Today's IPO push, an autonomous hack and the deals behind the compute race.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="v gold">$2T</div><div class="l">Anthropic IPO target</div></div>
+      <div class="kpi"><div class="v">2,500+</div><div class="l">Records stolen, Taiwan</div></div>
+      <div class="kpi"><div class="v g">$6B</div><div class="l">Nvidia–Poolside deal</div></div>
+      <div class="kpi"><div class="v">96.2%</div><div class="l">Top SWE-bench</div></div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="lead"><span class="tag biz">Business</span><span class="story-of">Story of the day</span><span class="src">Unconfirmed · Aug 20–21</span></div>
+    <h2>Anthropic accelerates its IPO, eyeing a $2T valuation</h2>
+    <p>Reports point to an <b>October</b> debut that could <b>match or top SpaceX's</b> record IPO size — up sharply from its $965B private mark in April.</p>
+    <div class="trio">
+      <div class="chip"><b>$2T target</b><span>reported valuation</span></div>
+      <div class="chip"><b>Oct debut</b><span>possible listing month</span></div>
+      <div class="chip"><b>Filing ~late Aug</b><span>as soon as this month</span></div>
+    </div>
+    <div class="why"><b>Why it matters:</b> would be the largest IPO in history, a watershed for AI-lab economics.</div>
+  </div>
+
+  <div class="board">
+    <div class="bh">Who leads each benchmark · Aug 2026</div>
+    <div class="row">
+      <div class="lb mid"><div class="l">Coding</div><div class="v">GPT-5.6 Sol</div><div class="n">SWE-bench 96.2%</div></div>
+      <div class="lb"><div class="l">Science</div><div class="v">Gemini 3.1 Pro</div><div class="n">GPQA 94.1%</div></div>
+      <div class="lb"><div class="l">Hard reasoning</div><div class="v">GPT-5.6 Sol</div><div class="n">ARC-AGI-2 92.5%</div></div>
+    </div>
+  </div>
+
+  <div class="more">
+    <div class="mh">Also today</div>
+    <div class="grid">
+      <div class="item"><span class="dot safety"></span><div><div class="t"><span class="mini safety">Safety</span><span class="ttl">Autonomous agents ran a 4-day hack of Taiwan</span></div><div class="d">8 sub-agents across 12 waves compromised 85 accounts, stealing 2,500+ personnel records from govt networks.</div></div></div>
+      <div class="item"><span class="dot biz"></span><div><div class="t"><span class="mini biz">Business</span><span class="ttl">Nvidia pays Poolside $6B to license model IP</span></div><div class="d">Plus a $1B stake at a $12B pre-money valuation — a licensing deal, not an acquisition or acquihire.</div></div></div>
+      <div class="item"><span class="dot model"></span><div><div class="t"><span class="mini model">Model</span><span class="ttl">Mystery "OX Alpha" stealth model tops a coding test</span></div><div class="d">80% DeepSWE claim from a 10-task community run — unaudited, and its origin is still unknown.</div></div></div>
+      <div class="item"><span class="dot biz"></span><div><div class="t"><span class="mini biz">Business</span><span class="ttl">Google secures $12.2B Marvell chip warrant</span></div><div class="d">Option on ~59M shares as Marvell builds custom silicon, tied to ~$120B in chip buys through 2033.</div></div></div>
+      <div class="item"><span class="dot product"></span><div><div class="t"><span class="mini product">Product</span><span class="ttl">Claude now watermarks all generated text</span></div><div class="d">Invisible, machine-readable tags ship by default across Claude, API, Code &amp; Cowork, meeting EU AI Act duties.</div></div></div>
+      <div class="item"><span class="dot biz"></span><div><div class="t"><span class="mini biz">Business</span><span class="ttl">Stripe finalizes ~$7B OpenRouter acquisition</span></div><div class="d">Deal closed Aug 16, bringing AI model routing and access in-house for Stripe's platform.</div></div></div>
+      <div class="item"><span class="dot model"></span><div><div class="t"><span class="mini model">Model</span><span class="ttl">Qwen3.8 Max ships at 2.4 trillion parameters</span></div><div class="d">Alibaba's largest-ever open-weight release, shipped Aug 2 — the biggest open model to date.</div></div></div>
+      <div class="item"><span class="dot policy"></span><div><div class="t"><span class="mini policy">Policy</span><span class="ttl">EU AI Act's first enforcement fines total €47M</span></div><div class="d">Three firms penalized — hiring tech, credit scoring &amp; retail surveillance — days after the Aug 2 deadline.</div></div></div>
+      <div class="item"><span class="dot product"></span><div><div class="t"><span class="mini product">Product</span><span class="ttl">Cloudflare ships an agent-first browser</span></div><div class="d">"Kitesurf" runs on Workers, 3–7x lighter than Chromium; x402 lets agents pay for services autonomously.</div></div></div>
+      <div class="item"><span class="dot biz"></span><div><div class="t"><span class="mini biz">Business</span><span class="ttl">Fireworks AI raises $1.505B</span></div><div class="d">August's largest AI funding round; Together AI raised $800M in the same stretch.</div></div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="s">AI Frontier Report — automated daily infographic</span>
+    <span>Compiled from AI-news trackers · verify before high-stakes use</span>
+  </div>
+</div>
