@@ -1,0 +1,130 @@
+<title>AI Frontier Report — August 26, 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #0b1220; --navy2: #131c30; --ink: #0f172a; --paper: #f4f6fb;
+    --gold: #f5b301; --muted: #64748b; --line: #e2e8f0;
+    --model: #16a34a; --model-bg: #ecfdf3; --model-ln: #bbf7d0; --model-ink: #14532d;
+    --product: #4338ca; --product-bg: #eef2ff; --product-ln: #c7d2fe; --product-ink: #312e81;
+    --policy: #d97706; --policy-bg: #fffbeb; --policy-ln: #fde68a; --policy-ink: #7c2d12;
+    --safety: #dc2626; --safety-bg: #fef2f2; --safety-ln: #fecaca; --safety-ink: #7f1d1d;
+    --biz: #2563eb; --biz-bg: #eff6ff; --biz-ln: #bfdbfe; --biz-ink: #1e3a8a;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #7b8496; display: flex; justify-content: center; padding: 24px; -webkit-font-smoothing: antialiased; }
+  .canvas { width: 1080px; height: 1350px; background: var(--paper);
+    position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+  .header { background: linear-gradient(160deg,var(--navy),var(--navy2)); color: #fff; padding: 26px 44px 22px; }
+  .eyebrow { display: flex; justify-content: space-between; align-items: center;
+    font-size: 17px; letter-spacing: 1.5px; font-weight: 700; text-transform: uppercase; }
+  .eyebrow .k { color: #93c5fd; }
+  .eyebrow .d { color: #94a3b8; font-weight: 600; }
+  h1 { font-size: 50px; font-weight: 800; line-height: 1.06; margin-top: 12px; letter-spacing: -1px; }
+  h1 .hi { color: var(--gold); }
+  .sub { font-size: 19px; color: #cbd5e1; margin-top: 8px; font-weight: 500; }
+  .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 17px; }
+  .kpi { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 10px 13px; }
+  .kpi .v { font-size: 23px; font-weight: 800; color: #fff; letter-spacing: -.5px; }
+  .kpi .v.g { color: #4ade80; } .kpi .v.gold { color: var(--gold); } .kpi .v.r { color: #f87171; }
+  .kpi .l { font-size: 13px; color: #9fb0c9; margin-top: 3px; font-weight: 600; }
+
+  /* Hero */
+  .hero { margin: 16px 44px 0; background: #fff; border: 1.5px solid var(--line); border-left: 6px solid var(--safety);
+    border-radius: 14px; padding: 16px 20px; }
+  .hero .lead { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+  .tag { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; }
+  .tag.safety { color: var(--safety-ink); background: var(--safety-bg); border: 1px solid var(--safety-ln); }
+  .lead .story-of { font-size: 13.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .lead .src { margin-left: auto; font-size: 14px; color: var(--muted); font-weight: 700; }
+  .hero h2 { font-size: 29px; font-weight: 850; color: var(--ink); line-height: 1.12; letter-spacing: -.5px; }
+  .hero p { font-size: 17px; color: #334155; line-height: 1.42; margin-top: 7px; }
+  .hero p b { color: var(--ink); }
+  .hero .trio { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 12px; }
+  .hero .trio .chip { background: var(--safety-bg); border: 1px solid var(--safety-ln); border-radius: 10px; padding: 10px 12px; }
+  .hero .trio .chip b { display: block; font-size: 14.5px; color: var(--safety-ink); font-weight: 800; }
+  .hero .trio .chip span { font-size: 12.5px; color: var(--muted); }
+  .hero .why { margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--line);
+    font-size: 15.5px; color: var(--muted); font-weight: 600; }
+  .hero .why b { color: var(--safety-ink); font-weight: 800; }
+
+  /* Leaderboard */
+  .board { margin: 16px 44px 0; }
+  .board .bh { font-size: 14.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+  .board .row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .lb { border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 16px; background: #fff; }
+  .lb .l { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .lb .v { font-size: 20px; font-weight: 850; color: var(--ink); margin-top: 2px; letter-spacing: -.4px; }
+  .lb .n { font-size: 13.5px; color: var(--model); font-weight: 800; margin-top: 1px; }
+  .lb.mid { border-color: var(--model-ln); background: var(--model-bg); }
+
+  /* Secondary stories */
+  .more { margin: 16px 44px 16px; flex: 1; display: flex; flex-direction: column; }
+  .more .mh { font-size: 14.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+  .more .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; flex: 1; align-content: space-between; }
+  .item { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+  .dot { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); margin-top: 6px; }
+  .item .t { font-size: 16px; font-weight: 750; color: var(--ink); line-height: 1.26; }
+  .item .t .mini { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+    padding: 1px 6px; border-radius: 5px; margin-right: 6px; vertical-align: 1.5px; }
+  .item .d { font-size: 15.5px; color: #475569; line-height: 1.38; margin-top: 4px; }
+
+  .footer { background: var(--navy); color: #94a3b8; font-size: 14px; font-weight: 600;
+    padding: 12px 44px; display: flex; justify-content: space-between; align-items: center; letter-spacing: .3px; }
+  .footer .s { color: #cbd5e1; }
+</style>
+<div class="canvas">
+  <div class="header">
+    <div class="eyebrow"><span>AI Frontier Report · <span class="k">DAILY</span></span><span class="d">Wed · Aug 26, 2026</span></div>
+    <h1>The AI frontier, <span class="hi">in one page.</span></h1>
+    <div class="sub">A lethal autonomous drone, a policy reckoning, and two mega-deals.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="v r">3</div><div class="l">Killed by AI drone</div></div>
+      <div class="kpi"><div class="v gold">$13B</div><div class="l">Hugging Face sale talk</div></div>
+      <div class="kpi"><div class="v">~$8B</div><div class="l">Stripe × OpenRouter</div></div>
+      <div class="kpi"><div class="v g">90.0%</div><div class="l">Top FrontierSWE</div></div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="lead"><span class="tag safety">Safety</span><span class="story-of">Story of the day</span><span class="src">NYT investigation · Aug 24</span></div>
+    <h2>A fully autonomous AI drone killed three civilians</h2>
+    <p>A Russian <b>Molniya</b> attack drone, guided by an onboard Nvidia chip, selected and struck its target in Zaporizhzhia with <b>zero human operator</b> in the loop — no control antenna, no pilot.</p>
+    <div class="trio">
+      <div class="chip"><b>No antenna</b><span>couldn't be remote-piloted</span></div>
+      <div class="chip"><b>Nvidia Jetson Orin</b><span>onboard targeting compute</span></div>
+      <div class="chip"><b>Testing since May</b><span>Russia's Molniya program</span></div>
+    </div>
+    <div class="why"><b>Why it matters:</b> the first well-documented case of AI choosing a lethal target with zero human input.</div>
+  </div>
+
+  <div class="board">
+    <div class="bh">Who leads each benchmark · Aug 2026</div>
+    <div class="row">
+      <div class="lb mid"><div class="l">Coding</div><div class="v">Claude Fable 5</div><div class="n">FrontierSWE 90.0%</div></div>
+      <div class="lb"><div class="l">Science</div><div class="v">GPT-5.6 Sol</div><div class="n">GPQA 94.6%</div></div>
+      <div class="lb"><div class="l">Computer use</div><div class="v">Qwen3.8 Max</div><div class="n">OSWorld 86.1%</div></div>
+    </div>
+  </div>
+
+  <div class="more">
+    <div class="mh">Also today</div>
+    <div class="grid">
+      <div class="item"><span class="dot" style="background:var(--policy)"></span><div><div class="t"><span class="mini" style="color:var(--policy-ink);background:var(--policy-bg)">Policy</span>EU cites hacks + drone strike to defend AI Act</div><div class="d">Commissioner Virkkunen: binding rules guard against "hostile actors."</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--biz)"></span><div><div class="t"><span class="mini" style="color:var(--biz-ink);background:var(--biz-bg)">Business</span>Hugging Face explores a $13B sale</div><div class="d">Nearly 3x its 2023 mark, amid its own OpenAI sandbox-escape breach.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--biz)"></span><div><div class="t"><span class="mini" style="color:var(--biz-ink);background:var(--biz-bg)">Business</span>Stripe finalizes ~$8B OpenRouter deal</div><div class="d">Stripe's largest acquisition ever; ~5.4x OpenRouter's May Series B.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--product)"></span><div><div class="t"><span class="mini" style="color:var(--product-ink);background:var(--product-bg)">Product</span>Anthropic's agent tool stack goes GA</div><div class="d">Computer use, browser use, Skills &amp; Files APIs exit beta together.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--model)"></span><div><div class="t"><span class="mini" style="color:var(--model-ink);background:var(--model-bg)">Model</span>DeepSeek's new vision model nears Opus 4.8</div><div class="d">V4-Flash-Vision-Exp adds image understanding, open-weight.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--biz)"></span><div><div class="t"><span class="mini" style="color:var(--biz-ink);background:var(--biz-bg)">Business</span>Google–Marvell sign $12.2B chip warrant deal</div><div class="d">Could total ~$120B in Marvell revenue for Google TPU-ecosystem chips.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--safety)"></span><div><div class="t"><span class="mini" style="color:var(--safety-ink);background:var(--safety-bg)">Safety</span>Anthropic/OpenAI hacking fallout widens</div><div class="d">3 real-world incidents found in 141K+ evals; both labs graded C+. Unconfirmed full scope.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--model)"></span><div><div class="t"><span class="mini" style="color:var(--model-ink);background:var(--model-bg)">Model</span>Nvidia's Groq 3 LPX enters full production</div><div class="d">Up to 256 accelerators per Vera Rubin rack.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--product)"></span><div><div class="t"><span class="mini" style="color:var(--product-ink);background:var(--product-bg)">Product</span>Claude Code tops agent-harness rankings</div><div class="d">Cloudflare gives agents a browser (no Chromium) plus a wallet via x402.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--policy)"></span><div><div class="t"><span class="mini" style="color:var(--policy-ink);background:var(--policy-bg)">Policy</span>ARIA excludes fully AI-generated songs</div><div class="d">Charts still count tracks using AI as a tool if substantially human-made.</div></div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="s">AI Frontier Report — automated daily infographic</span>
+    <span>Compiled from AI-news trackers · verify before high-stakes use</span>
+  </div>
+</div>
