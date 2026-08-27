@@ -1,0 +1,125 @@
+<title>AI Brief — August 27, 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0a0e17; --bg2: #111725; --card: #151d2e; --line: rgba(255,255,255,.08);
+    --ink: #f1f5f9; --muted: #94a3b8; --dim: #64748b;
+    --accent: #6ee7ff; --accent2: #a78bfa;
+    --model: #34d399; --product: #818cf8; --policy: #fbbf24; --safety: #f87171; --biz: #60a5fa;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #5b6472; display: flex; justify-content: center; padding: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 1080px; height: 1350px; background: var(--bg);
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    background-image: radial-gradient(1200px 500px at 85% -8%, rgba(110,231,255,.10), transparent 60%),
+                      radial-gradient(900px 500px at 0% 108%, rgba(167,139,250,.12), transparent 55%);
+  }
+  .header { padding: 38px 52px 18px; }
+  .eyebrow { display: flex; justify-content: space-between; align-items: center;
+    font-size: 17px; letter-spacing: 2px; font-weight: 800; text-transform: uppercase; color: var(--accent); }
+  .eyebrow .date { color: var(--muted); letter-spacing: 1px; }
+  h1 { font-size: 66px; font-weight: 850; line-height: .98; letter-spacing: -1.5px; color: var(--ink); margin-top: 14px; }
+  h1 .g { background: linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { font-size: 19.5px; color: var(--muted); margin-top: 10px; font-weight: 500; }
+  .rule { height: 1px; background: var(--line); margin: 18px 52px 0; }
+
+  .stories { padding: 16px 52px 8px; display: flex; flex-direction: column; gap: 0; flex: 1; }
+  .story { flex: 1; display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; padding-top: 14px; border-bottom: 1px solid var(--line); }
+  .why { font-size: 15px; color: var(--accent2); font-weight: 600; margin-top: 6px; }
+  .why b { font-weight: 800; }
+  .story:last-child { border-bottom: none; }
+  .num { font-size: 30px; font-weight: 850; color: var(--dim); line-height: 1; letter-spacing: -1px; }
+  .body .top { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+  .tag { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 6px; }
+  .tag.model { color: var(--model); background: rgba(52,211,153,.12); }
+  .tag.product { color: var(--product); background: rgba(129,140,248,.14); }
+  .tag.policy { color: var(--policy); background: rgba(251,191,36,.12); }
+  .tag.safety { color: var(--safety); background: rgba(248,113,113,.12); }
+  .tag.biz { color: var(--biz); background: rgba(96,165,250,.12); }
+  .src { font-size: 14px; color: var(--dim); font-weight: 600; margin-left: auto; }
+  .head { font-size: 21.5px; font-weight: 750; color: var(--ink); line-height: 1.2; letter-spacing: -.3px; }
+  .head b { color: var(--accent); font-weight: 750; }
+  .desc { font-size: 16.5px; color: var(--muted); line-height: 1.38; margin-top: 4px; }
+  .desc b { color: #cbd5e1; font-weight: 700; }
+
+  .board { margin: 4px 52px 0; background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 15px 20px; display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .board .bt { grid-column: 1 / -1; font-size: 13.5px; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--accent2); margin-bottom: 4px; }
+  .lb .l { font-size: 13.5px; color: var(--dim); font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .lb .v { font-size: 19.5px; color: var(--ink); font-weight: 800; margin-top: 2px; letter-spacing: -.3px; }
+  .lb .n { font-size: 14px; color: var(--model); font-weight: 700; margin-top: 1px; }
+
+  .footer { margin-top: auto; background: var(--bg2); color: var(--dim); font-size: 14px; font-weight: 600;
+    padding: 13px 52px; display: flex; justify-content: space-between; align-items: center; letter-spacing: .3px; }
+  .footer .b { color: var(--muted); }
+</style>
+<div class="canvas">
+  <div class="header">
+    <div class="eyebrow"><span>◆ The AI Brief · Daily</span><span class="date">Thu · Aug 27, 2026</span></div>
+    <h1>Today in <span class="g">AI</span>.</h1>
+    <div class="sub">The 6 stories that moved the frontier — chips, deals &amp; policy.</div>
+  </div>
+  <div class="rule"></div>
+
+  <div class="stories">
+    <div class="story"><div class="num">1</div><div class="body">
+      <div class="top"><span class="tag biz">Business</span><span class="src">Reports · Aug 27</span></div>
+      <div class="head">Nvidia agrees to buy <b>Hugging Face</b> for ~$13B</div>
+      <div class="desc">The open-model hub — 13M+ users, ~2.5M models — would give Nvidia the chips <b>and</b> the default distribution layer. Terms unconfirmed.</div>
+      <div class="why"><b>Why it matters:</b> a chokepoint move — Nvidia would own compute and open-model distribution.</div>
+    </div></div>
+
+    <div class="story"><div class="num">2</div><div class="body">
+      <div class="top"><span class="tag product">Product</span><span class="src">Hot Chips · Aug 25</span></div>
+      <div class="head">OpenAI's <b>Jalapeño</b> chip beats Nvidia Blackwell</div>
+      <div class="desc">First custom silicon: <b>1.5–1.9x</b> more work per watt, up to <b>3.6x</b> lower latency vs. commercial systems. Built with Broadcom.</div>
+      <div class="why"><b>Why it matters:</b> the first credible sign a lab's own silicon can beat Nvidia's flagship.</div>
+    </div></div>
+
+    <div class="story"><div class="num">3</div><div class="body">
+      <div class="top"><span class="tag policy">Policy</span><span class="src">29 states · Aug 26</span></div>
+      <div class="head">Meta settles teen-safety suit for <b>$16.68B</b></div>
+      <div class="desc">Caps teen use at 2 hrs/day, blocks access midnight–6am. Meta's "tobacco settlement" moment, paid over <b>10 years</b>.</div>
+      <div class="why"><b>Why it matters:</b> sets the template other platforms — and AI companion apps — will face next.</div>
+    </div></div>
+
+    <div class="story"><div class="num">4</div><div class="body">
+      <div class="top"><span class="tag biz">Business</span><span class="src">Anthropic · Aug 26</span></div>
+      <div class="head">Anthropic signs <b>$45B</b> compute deal with Nscale</div>
+      <div class="desc">Vera Rubin-chip capacity ramping late 2027 — days after reports of a possible <b>$2T IPO</b> as soon as October.</div>
+      <div class="why"><b>Why it matters:</b> the AI capex race keeps accelerating despite louder bubble talk.</div>
+    </div></div>
+
+    <div class="story"><div class="num">5</div><div class="body">
+      <div class="top"><span class="tag model">Model</span><span class="src">Z.ai · Aug 26</span></div>
+      <div class="head">GLM-5.3-Flash ships, <b>MIT-licensed</b></div>
+      <div class="desc">First multimodal GLM-5 (320B/18B active). Terminal-Bench 2.1 hits <b>84.3</b> — near Claude Opus 4.8's 85.0.</div>
+      <div class="why"><b>Why it matters:</b> another top open-weight model closing in on the closed frontier.</div>
+    </div></div>
+
+    <div class="story"><div class="num">6</div><div class="body">
+      <div class="top"><span class="tag biz">Business</span><span class="src">SoftBank · Aug 26</span></div>
+      <div class="head">SoftBank weighs <b>$20B</b> bond to refinance OpenAI loan</div>
+      <div class="desc">Would repay part of its $40B bridge loan for its $30B OpenAI stake. Size and terms still <b>unconfirmed</b>.</div>
+      <div class="why"><b>Why it matters:</b> shows how much leverage is stacked under the AI investment boom.</div>
+    </div></div>
+  </div>
+
+  <div class="board">
+    <div class="bt">Benchmark leaders · Aug 2026</div>
+    <div class="lb"><div class="l">Coding</div><div class="v">Claude Fable 5</div><div class="n">FrontierSWE 90.0%</div></div>
+    <div class="lb"><div class="l">Reasoning</div><div class="v">GPT-5.6 Sol</div><div class="n">GPQA 94.6%</div></div>
+    <div class="lb"><div class="l">Overall index</div><div class="v">Claude Opus 5</div><div class="n">AA Index 63.0%</div></div>
+  </div>
+
+  <div class="footer">
+    <span class="b">◆ The AI Brief — automated daily</span>
+    <span>Compiled from AI-news trackers · verify before high-stakes use</span>
+  </div>
+</div>

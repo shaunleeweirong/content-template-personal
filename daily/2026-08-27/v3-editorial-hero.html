@@ -1,0 +1,134 @@
+<title>AI Frontier Report — August 27, 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #0b1220; --navy2: #131c30; --ink: #0f172a; --paper: #f4f6fb;
+    --gold: #f5b301; --muted: #64748b; --line: #e2e8f0;
+    --model: #16a34a; --model-bg: #ecfdf3; --model-ln: #bbf7d0; --model-ink: #14532d;
+    --product: #4f46e5; --product-bg: #eef2ff; --product-ln: #c7d2fe; --product-ink: #312e81;
+    --policy: #d97706; --policy-bg: #fffbeb; --policy-ln: #fde68a; --policy-ink: #7c2d12;
+    --safety: #dc2626; --safety-bg: #fef2f2; --safety-ln: #fecaca; --safety-ink: #7f1d1d;
+    --biz: #2563eb; --biz-bg: #eff6ff; --biz-ln: #bfdbfe; --biz-ink: #1e3a8a;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #7b8496; display: flex; justify-content: center; padding: 24px; -webkit-font-smoothing: antialiased; }
+  .canvas { width: 1080px; height: 1350px; background: var(--paper);
+    position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+  .header { background: linear-gradient(160deg,var(--navy),var(--navy2)); color: #fff; padding: 28px 44px 24px; }
+  .eyebrow { display: flex; justify-content: space-between; align-items: center;
+    font-size: 17px; letter-spacing: 1.5px; font-weight: 700; text-transform: uppercase; }
+  .eyebrow .k { color: #93c5fd; }
+  .eyebrow .d { color: #94a3b8; font-weight: 600; }
+  h1 { font-size: 56px; font-weight: 800; line-height: 1.05; margin-top: 12px; letter-spacing: -1px; }
+  h1 .hi { color: var(--gold); }
+  .sub { font-size: 19.5px; color: #cbd5e1; margin-top: 9px; font-weight: 500; }
+  .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 18px; }
+  .kpi { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 10px 14px; }
+  .kpi .v { font-size: 24.5px; font-weight: 800; color: #fff; letter-spacing: -.5px; }
+  .kpi .v.g { color: #4ade80; } .kpi .v.gold { color: var(--gold); }
+  .kpi .l { font-size: 13px; color: #9fb0c9; margin-top: 3px; font-weight: 600; }
+
+  /* Hero */
+  .hero { margin: 0 44px; background: #fff; border: 1.5px solid var(--line); border-left: 6px solid var(--biz);
+    border-radius: 14px; padding: 17px 22px; }
+  .hero .lead { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+  .tag { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; }
+  .tag.biz { color: var(--biz-ink); background: var(--biz-bg); border: 1px solid var(--biz-ln); }
+  .lead .story-of { font-size: 13.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .lead .src { margin-left: auto; font-size: 14px; color: var(--muted); font-weight: 700; }
+  .hero h2 { font-size: 31.5px; font-weight: 850; color: var(--ink); line-height: 1.1; letter-spacing: -.6px; }
+  .hero p { font-size: 17.5px; color: #334155; line-height: 1.42; margin-top: 8px; }
+  .hero p b { color: var(--ink); }
+  .hero .trio { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 13px; }
+  .hero .trio .chip { background: var(--biz-bg); border: 1px solid var(--biz-ln); border-radius: 10px; padding: 10px 13px; }
+  .hero .trio .chip b { display: block; font-size: 15px; color: var(--biz-ink); font-weight: 800; }
+  .hero .trio .chip span { font-size: 12.5px; color: var(--muted); }
+  .hero .why { margin-top: 13px; padding-top: 12px; border-top: 1px dashed var(--line);
+    font-size: 16px; color: var(--muted); font-weight: 600; }
+  .hero .why b { color: var(--biz-ink); font-weight: 800; }
+
+  /* Leaderboard */
+  .board { margin: 20px 44px 0; }
+  .board .bh { font-size: 14.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .board .row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .lb { border: 1.5px solid var(--line); border-radius: 12px; padding: 16px 18px; background: #fff; }
+  .lb .l { font-size: 13.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .lb .v { font-size: 21.5px; font-weight: 850; color: var(--ink); margin-top: 2px; letter-spacing: -.4px; }
+  .lb .n { font-size: 14px; color: var(--model); font-weight: 800; margin-top: 1px; }
+  .lb.mid { border-color: var(--model-ln); background: var(--model-bg); }
+
+  /* Secondary stories */
+  .more { margin: 20px 44px 16px; flex: 1; display: flex; flex-direction: column; }
+  .more .mh { font-size: 14.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .more .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 20px; flex: 1; align-content: space-between; }
+  .item { padding: 15px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+  .dot { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); margin-top: 7px; }
+  .item .t { font-size: 16px; font-weight: 750; color: var(--ink); line-height: 1.22; }
+  .item .t .mini { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+    padding: 1px 6px; border-radius: 5px; margin-right: 6px; vertical-align: 1.5px; }
+  .mini.product { color: var(--product-ink); background: var(--product-bg); }
+  .mini.policy { color: var(--policy-ink); background: var(--policy-bg); }
+  .mini.model { color: var(--model-ink); background: var(--model-bg); }
+  .mini.biz { color: var(--biz-ink); background: var(--biz-bg); }
+  .item .d { font-size: 15.5px; color: #475569; line-height: 1.32; margin-top: 3px; }
+
+  .footer { background: var(--navy); color: #94a3b8; font-size: 14px; font-weight: 600;
+    padding: 12px 44px; display: flex; justify-content: space-between; align-items: center; letter-spacing: .3px; }
+  .footer .s { color: #cbd5e1; }
+</style>
+<div class="canvas">
+  <div class="header">
+    <div class="eyebrow"><span>AI Frontier Report · <span class="k">DAILY</span></span><span class="d">Thu · Aug 27, 2026</span></div>
+    <h1>The AI frontier, <span class="hi">in one page.</span></h1>
+    <div class="sub">Today's deals, chips and policy — ranked and fact-tagged.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="v gold">$13B</div><div class="l">Nvidia → Hugging Face</div></div>
+      <div class="kpi"><div class="v">$16.68B</div><div class="l">Meta settlement</div></div>
+      <div class="kpi"><div class="v g">$45B</div><div class="l">Anthropic-Nscale deal</div></div>
+      <div class="kpi"><div class="v">90.0%</div><div class="l">Top FrontierSWE score</div></div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="lead"><span class="tag biz">Business</span><span class="story-of">Story of the day</span><span class="src">Reports · Aug 27</span></div>
+    <h2>Nvidia agrees to buy Hugging Face for ~$13B</h2>
+    <p>The open-source AI model hub — <b>13M+ users</b>, ~2.5M models, ~950K datasets — would give Nvidia both the chips and the default distribution layer for open models. Hugging Face turned down a much smaller Nvidia stake last year. Terms not yet formally signed.</p>
+    <div class="trio">
+      <div class="chip"><b>13M+ users</b><span>on Hugging Face</span></div>
+      <div class="chip"><b>~2.5M models</b><span>hosted on the hub</span></div>
+      <div class="chip"><b>$150M/yr</b><span>HF revenue, doubling</span></div>
+    </div>
+    <div class="why"><b>Why it matters:</b> a huge chokepoint move — Nvidia would own compute and the open-model distribution layer.</div>
+  </div>
+
+  <div class="board">
+    <div class="bh">Who leads each benchmark · Aug 2026</div>
+    <div class="row">
+      <div class="lb mid"><div class="l">Coding</div><div class="v">Claude Fable 5</div><div class="n">FrontierSWE 90.0%</div></div>
+      <div class="lb"><div class="l">Reasoning</div><div class="v">GPT-5.6 Sol</div><div class="n">GPQA 94.6%</div></div>
+      <div class="lb"><div class="l">Overall index</div><div class="v">Claude Opus 5</div><div class="n">AA Index 63.0%</div></div>
+    </div>
+  </div>
+
+  <div class="more">
+    <div class="mh">Also today</div>
+    <div class="grid">
+      <div class="item"><span class="dot product" style="background:var(--product)"></span><div><div class="t"><span class="mini product">Product</span>OpenAI's Jalapeño chip beats Blackwell</div><div class="d">Custom silicon w/ Broadcom: up to 1.9x work/watt, 3.6x lower latency.</div></div></div>
+      <div class="item"><span class="dot policy" style="background:var(--policy)"></span><div><div class="t"><span class="mini policy">Policy</span>Meta settles teen-safety suit for $16.68B</div><div class="d">29-state deal caps teen use at 2 hrs/day; paid over 10 years.</div></div></div>
+      <div class="item"><span class="dot biz" style="background:var(--biz)"></span><div><div class="t"><span class="mini biz">Business</span>Anthropic signs $45B Nscale compute deal</div><div class="d">Vera Rubin capacity from late 2027; $2T IPO reportedly eyed for Oct.</div></div></div>
+      <div class="item"><span class="dot model" style="background:var(--model)"></span><div><div class="t"><span class="mini model">Model</span>GLM-5.3-Flash ships, MIT-licensed</div><div class="d">First multimodal GLM-5, 320B/18B active; Terminal-Bench 84.3.</div></div></div>
+      <div class="item"><span class="dot biz" style="background:var(--biz)"></span><div><div class="t"><span class="mini biz">Business</span>SoftBank weighs $20B bond for OpenAI loan</div><div class="d">Refinances part of its $40B bridge loan. Unconfirmed terms.</div></div></div>
+      <div class="item"><span class="dot product" style="background:var(--product)"></span><div><div class="t"><span class="mini product">Product</span>Salesforce + Anthropic launch Claudeforce</div><div class="d">37 prebuilt sales skills bring Claude into Salesforce's CRM.</div></div></div>
+      <div class="item"><span class="dot biz" style="background:var(--biz)"></span><div><div class="t"><span class="mini biz">Business</span>Stripe finalizes $7B+ OpenRouter buy</div><div class="d">A 5.4x markup on OpenRouter's $1.3B round three months earlier.</div></div></div>
+      <div class="item"><span class="dot biz" style="background:var(--biz)"></span><div><div class="t"><span class="mini biz">Business</span>Amazon shuts down Mechanical Turk</div><div class="d">Ends the 21-year human-labeling marketplace that trained the ML era.</div></div></div>
+      <div class="item"><span class="dot biz" style="background:var(--biz)"></span><div><div class="t"><span class="mini biz">Business</span>AWS + Nvidia expand infra deal</div><div class="d">AWS plans 2M more Nvidia GPUs deployed across 2027–2028.</div></div></div>
+      <div class="item"><span class="dot policy" style="background:var(--policy)"></span><div><div class="t"><span class="mini policy">Policy</span>EU AI Act high-risk rules now in force</div><div class="d">Most remaining provisions took effect Aug 2; EU reaffirms safeguards.</div></div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="s">AI Frontier Report — automated daily infographic</span>
+    <span>Compiled from AI-news trackers · verify before high-stakes use</span>
+  </div>
+</div>
