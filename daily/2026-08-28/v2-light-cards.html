@@ -1,0 +1,126 @@
+<title>AI Daily — Card Grid — August 28, 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --paper: #f6f7fb; --ink: #0f172a; --muted: #64748b; --line: #e6e9f2;
+    --brand: #4f46e5; --brand2: #7c3aed;
+    --model: #059669; --model-bg: #ecfdf5; --model-ln: #a7f3d0;
+    --policy: #b45309; --policy-bg: #fffbeb; --policy-ln: #fde68a;
+    --safety: #be123c; --safety-bg: #fff1f2; --safety-ln: #fecdd3;
+    --biz: #1d4ed8; --biz-bg: #eff6ff; --biz-ln: #bfdbfe;
+    --product: #4338ca; --product-bg: #eef2ff; --product-ln: #c7d2fe;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #7b8496; display: flex; justify-content: center; padding: 24px; -webkit-font-smoothing: antialiased; }
+  .canvas { width: 1080px; height: 1350px; background: var(--paper);
+    position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+  .header { background: linear-gradient(120deg,var(--brand),var(--brand2)); color: #fff; padding: 34px 46px 28px; }
+  .eyebrow { display: flex; justify-content: space-between; align-items: center;
+    font-size: 16px; letter-spacing: 2px; font-weight: 800; text-transform: uppercase; opacity: .92; }
+  h1 { font-size: 58px; font-weight: 850; line-height: 1.04; letter-spacing: -1.2px; margin-top: 14px; }
+  .sub { font-size: 20px; margin-top: 11px; font-weight: 500; opacity: .92; }
+  .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 18px; }
+  .kpi { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); border-radius: 12px; padding: 11px 14px; }
+  .kpi .v { font-size: 23px; font-weight: 850; color: #fff; letter-spacing: -.5px; }
+  .kpi .l { font-size: 12.5px; color: rgba(255,255,255,.82); margin-top: 2px; font-weight: 600; }
+
+  .grid { padding: 24px 32px 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; align-content: space-between; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; border-top: 4px solid var(--line);
+    box-shadow: 0 3px 14px rgba(15,23,42,.05); display: flex; flex-direction: column; }
+  .card.model { border-top-color: var(--model); } .card.policy { border-top-color: var(--policy); }
+  .card.safety { border-top-color: var(--safety); } .card.biz { border-top-color: var(--biz); }
+  .card.product { border-top-color: var(--product); }
+  .card .content { margin: 9px 0 12px; }
+  .card .foot { padding-top: 12px; border-top: 1px dashed var(--line);
+    font-size: 15px; color: var(--muted); line-height: 1.34; }
+  .card .foot b { color: #334155; font-weight: 800; }
+  .card .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
+  .pill { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 11px; border-radius: 999px; border: 1px solid; }
+  .pill.model { color: var(--model); background: var(--model-bg); border-color: var(--model-ln); }
+  .pill.policy { color: var(--policy); background: var(--policy-bg); border-color: var(--policy-ln); }
+  .pill.safety { color: var(--safety); background: var(--safety-bg); border-color: var(--safety-ln); }
+  .pill.biz { color: var(--biz); background: var(--biz-bg); border-color: var(--biz-ln); }
+  .pill.product { color: var(--product); background: var(--product-bg); border-color: var(--product-ln); }
+  .card .src { font-size: 13.5px; color: var(--muted); font-weight: 700; }
+  .card h2 { font-size: 22.5px; font-weight: 800; color: var(--ink); line-height: 1.2; letter-spacing: -.3px; }
+  .card p { font-size: 16.5px; color: #475569; line-height: 1.42; margin-top: 9px; }
+  .card p b { color: var(--ink); font-weight: 700; }
+
+  .board { margin: 4px 32px 0; background: var(--ink); color: #fff; border-radius: 16px; padding: 20px 24px;
+    display: grid; grid-template-columns: auto repeat(3,1fr); align-items: center; gap: 18px; }
+  .board .bt { font-size: 15px; font-weight: 800; line-height: 1.15; letter-spacing: .5px; }
+  .board .bt span { color: #a5b4fc; display: block; font-size: 12.5px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+  .lb .l { font-size: 12.5px; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .lb .v { font-size: 18px; color: #fff; font-weight: 800; margin-top: 2px; letter-spacing: -.2px; }
+  .lb .n { font-size: 13.5px; color: #6ee7b7; font-weight: 700; margin-top: 1px; }
+
+  .footer { margin-top: auto; padding: 16px 46px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 14.5px; color: var(--muted); font-weight: 600; }
+  .footer .b { color: var(--brand); font-weight: 800; letter-spacing: .5px; }
+</style>
+<div class="canvas">
+  <div class="header">
+    <div class="eyebrow"><span>AI Daily</span><span>Friday · Aug 28, 2026</span></div>
+    <h1>6 stories moving AI today</h1>
+    <div class="sub">A legal win, a chip benchmark and the deals behind them.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">$7B+</div><div class="l">OpenRouter deal</div></div>
+      <div class="kpi"><div class="v">1.9x</div><div class="l">Jalapeño throughput</div></div>
+      <div class="kpi"><div class="v">1M</div><div class="l">GLM-5.3 context</div></div>
+      <div class="kpi"><div class="v">250+</div><div class="l">AAIF members</div></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card safety">
+      <div class="top"><span class="pill safety">Safety</span><span class="src">US court · Aug 28</span></div>
+      <div class="content"><h2>Judge voids Pentagon's Anthropic blacklist</h2>
+      <p>The "supply chain risk" label — after talks over unrestricted military use broke down — was <b>unlawful retaliation</b>, a federal judge rules.</p></div>
+      <div class="foot"><b>Why it matters:</b> a legal win for a lab that drew a safety line with a major buyer.</div>
+    </div>
+    <div class="card biz">
+      <div class="top"><span class="pill biz">Business</span><span class="src">Bloomberg · Aug 16</span></div>
+      <div class="content"><h2>Stripe closes $7B+ deal for OpenRouter</h2>
+      <p>Stripe finalizes its purchase of model-routing startup <b>OpenRouter</b> for <b>over $7 billion</b> — one of the year's largest AI infra deals.</p></div>
+      <div class="foot"><b>Why it matters:</b> a payments giant now owns the plumbing that lets apps switch models.</div>
+    </div>
+    <div class="card product">
+      <div class="top"><span class="pill product">Product</span><span class="src">OpenAI + Broadcom</span></div>
+      <div class="content"><h2>Jalapeño chip: up to 1.9x Nvidia's throughput</h2>
+      <p>First benchmarks on OpenAI's custom inference chip show <b>1.5–1.9x</b> more throughput, <b>1.7–3.6x</b> lower latency. Volume: 2027.</p></div>
+      <div class="foot"><b>Why it matters:</b> the first hard numbers on OpenAI's push to escape Nvidia dependency.</div>
+    </div>
+    <div class="card biz">
+      <div class="top"><span class="pill biz">Business</span><span class="src">Unconfirmed</span></div>
+      <div class="content"><h2>Nvidia server prices to rise 15%+</h2>
+      <p>Memory (DRAM) costs push <b>Vera Rubin/Grace Blackwell</b> system prices up for Microsoft, Google &amp; Oracle in 2027. Reuters couldn't verify.</p></div>
+      <div class="foot"><b>Why it matters:</b> rising memory costs could squeeze margins across the AI buildout.</div>
+    </div>
+    <div class="card product">
+      <div class="top"><span class="pill product">Product</span><span class="src">Aug 20</span></div>
+      <div class="content"><h2>Google's A2A joins MCP under one roof</h2>
+      <p>Google transfers <b>A2A</b> into the Agentic AI Foundation alongside Anthropic's MCP — now <b>250+ members</b>, up from &lt;40 at launch.</p></div>
+      <div class="foot"><b>Why it matters:</b> the agent-interop stack is consolidating around open governance.</div>
+    </div>
+    <div class="card model">
+      <div class="top"><span class="pill model">Model</span><span class="src">Z.AI · Aug 26</span></div>
+      <div class="content"><h2>GLM-5.3 Flash ships, natively multimodal</h2>
+      <p>First natively multimodal GLM-5, at <b>320B/18B</b> params with a <b>1M-token</b> context window from open-weight Z.AI.</p></div>
+      <div class="foot"><b>Why it matters:</b> open-weight labs keep closing the gap on context and multimodality.</div>
+    </div>
+  </div>
+
+  <div class="board">
+    <div class="bt"><span>Leaders · Aug 2026</span>Who's #1<br>right now</div>
+    <div class="lb"><div class="l">Agentic coding</div><div class="v">Claude Fable 5</div><div class="n">FrontierSWE 0.900</div></div>
+    <div class="lb"><div class="l">Math</div><div class="v">GPT-5.6 Sol</div><div class="n">FrontierMath 0.890</div></div>
+    <div class="lb"><div class="l">Science</div><div class="v">GPT-5.6 Sol</div><div class="n">GPQA 94.6%</div></div>
+  </div>
+
+  <div class="footer">
+    <span class="b">AI Daily — automated infographic</span>
+    <span>Compiled from AI-news trackers · verify before high-stakes use</span>
+  </div>
+</div>
