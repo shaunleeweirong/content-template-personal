@@ -1,0 +1,126 @@
+<title>AI Daily — Card Grid — August 30, 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --paper: #f6f7fb; --ink: #0f172a; --muted: #64748b; --line: #e6e9f2;
+    --brand: #4f46e5; --brand2: #7c3aed;
+    --model: #059669; --model-bg: #ecfdf5; --model-ln: #a7f3d0;
+    --policy: #b45309; --policy-bg: #fffbeb; --policy-ln: #fde68a;
+    --safety: #be123c; --safety-bg: #fff1f2; --safety-ln: #fecdd3;
+    --biz: #1d4ed8; --biz-bg: #eff6ff; --biz-ln: #bfdbfe;
+    --product: #4338ca; --product-bg: #eef2ff; --product-ln: #c7d2fe;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #7b8496; display: flex; justify-content: center; padding: 24px; -webkit-font-smoothing: antialiased; }
+  .canvas { width: 1080px; height: 1350px; background: var(--paper);
+    position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+  .header { background: linear-gradient(120deg,var(--brand),var(--brand2)); color: #fff; padding: 32px 46px 26px; }
+  .eyebrow { display: flex; justify-content: space-between; align-items: center;
+    font-size: 16px; letter-spacing: 2px; font-weight: 800; text-transform: uppercase; opacity: .92; }
+  h1 { font-size: 58px; font-weight: 850; line-height: 1.02; letter-spacing: -1.2px; margin-top: 12px; }
+  .sub { font-size: 19.5px; margin-top: 10px; font-weight: 500; opacity: .92; }
+  .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 18px; }
+  .kpi { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); border-radius: 12px; padding: 10px 13px; }
+  .kpi .v { font-size: 21px; font-weight: 850; color: #fff; letter-spacing: -.5px; }
+  .kpi .l { font-size: 12px; color: rgba(255,255,255,.82); margin-top: 2px; font-weight: 600; }
+
+  .grid { padding: 22px 32px 10px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3,1fr); gap: 14px; flex: 1; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; border-top: 4px solid var(--line);
+    box-shadow: 0 3px 14px rgba(15,23,42,.05); display: flex; flex-direction: column; }
+  .card.model { border-top-color: var(--model); } .card.policy { border-top-color: var(--policy); }
+  .card.safety { border-top-color: var(--safety); } .card.biz { border-top-color: var(--biz); }
+  .card.product { border-top-color: var(--product); }
+  .card .content { margin: 8px 0 12px; flex: 1; }
+  .card .foot { padding-top: 11px; border-top: 1px dashed var(--line);
+    font-size: 14.5px; color: var(--muted); line-height: 1.34; }
+  .card .foot b { color: #334155; font-weight: 800; }
+  .card .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
+  .pill { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 11px; border-radius: 999px; border: 1px solid; }
+  .pill.model { color: var(--model); background: var(--model-bg); border-color: var(--model-ln); }
+  .pill.policy { color: var(--policy); background: var(--policy-bg); border-color: var(--policy-ln); }
+  .pill.safety { color: var(--safety); background: var(--safety-bg); border-color: var(--safety-ln); }
+  .pill.biz { color: var(--biz); background: var(--biz-bg); border-color: var(--biz-ln); }
+  .pill.product { color: var(--product); background: var(--product-bg); border-color: var(--product-ln); }
+  .card .src { font-size: 13.5px; color: var(--muted); font-weight: 700; }
+  .card h2 { font-size: 21.5px; font-weight: 800; color: var(--ink); line-height: 1.2; letter-spacing: -.3px; }
+  .card p { font-size: 16px; color: #475569; line-height: 1.4; margin-top: 8px; }
+  .card p b { color: var(--ink); font-weight: 700; }
+
+  .board { margin: 6px 32px 18px; background: var(--ink); color: #fff; border-radius: 16px; padding: 20px 22px;
+    display: grid; grid-template-columns: auto repeat(3,1fr); align-items: center; gap: 16px; }
+  .board .bt { font-size: 14px; font-weight: 800; line-height: 1.15; letter-spacing: .5px; }
+  .board .bt span { color: #a5b4fc; display: block; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+  .lb .l { font-size: 12px; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .lb .v { font-size: 17.5px; color: #fff; font-weight: 800; margin-top: 2px; letter-spacing: -.2px; }
+  .lb .n { font-size: 13.5px; color: #6ee7b7; font-weight: 700; margin-top: 1px; }
+
+  .footer { padding: 14px 46px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 14px; color: var(--muted); font-weight: 600; }
+  .footer .b { color: var(--brand); font-weight: 800; letter-spacing: .5px; }
+</style>
+<div class="canvas">
+  <div class="header">
+    <div class="eyebrow"><span>AI Daily</span><span>Sunday · Aug 30, 2026</span></div>
+    <h1>6 stories moving AI today</h1>
+    <div class="sub">A court ruling, a cyber warning, and the money behind the models.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">$30B+</div><div class="l">Perplexity talks</div></div>
+      <div class="kpi"><div class="v">$7B+</div><div class="l">Stripe / OpenRouter</div></div>
+      <div class="kpi"><div class="v">130+</div><div class="l">Firms on cyber letter</div></div>
+      <div class="kpi"><div class="v">1M</div><div class="l">GLM-5.3 context</div></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card policy">
+      <div class="top"><span class="pill policy">Policy</span><span class="src">Aug 28</span></div>
+      <div class="content"><h2>Judge blocks Pentagon's Anthropic blacklist</h2>
+      <p>Ruling calls the "supply chain risk" tag <b>illegal and baseless</b> — retaliation for refusing surveillance/weapons use.</p></div>
+      <div class="foot"><b>Why it matters:</b> first court check on retaliation over an AI lab's safety refusals.</div>
+    </div>
+    <div class="card safety">
+      <div class="top"><span class="pill safety">Safety</span><span class="src">Aug 27</span></div>
+      <div class="content"><h2>130+ firms warn of an AI cyberattack surge</h2>
+      <p>OpenAI, Anthropic, Google, Microsoft &amp; more urge a <b>"global surge in cyber defense"</b> before attacks scale.</p></div>
+      <div class="foot"><b>Why it matters:</b> rare industry-wide alarm ahead of AI-weaponized attacks.</div>
+    </div>
+    <div class="card biz">
+      <div class="top"><span class="pill biz">Business</span><span class="src">Unconfirmed</span></div>
+      <div class="content"><h2>Nvidia weighs $30B+ Perplexity stake</h2>
+      <p>~175x growth since 2023; annualized revenue near <b>$750M</b>. Talks reported, not yet announced.</p></div>
+      <div class="foot"><b>Why it matters:</b> Nvidia keeps turning compute deals into direct app-layer equity.</div>
+    </div>
+    <div class="card biz">
+      <div class="top"><span class="pill biz">Business</span><span class="src">Reported Aug 16</span></div>
+      <div class="content"><h2>Stripe finalizes $7B+ OpenRouter deal</h2>
+      <p>A <b>5.4x markup</b> on its $1.3B Series B — 400+ models, 8M users, now under a payments company.</p></div>
+      <div class="foot"><b>Why it matters:</b> AI infrastructure is consolidating fast, even at steep premiums.</div>
+    </div>
+    <div class="card model">
+      <div class="top"><span class="pill model">Model</span><span class="src">Z.AI · Aug 26</span></div>
+      <div class="content"><h2>GLM-5.3-Flash ships open-weight</h2>
+      <p><b>320B/18B</b> params, MIT license, 1M-token context, priced at $0.15/M input tokens.</p></div>
+      <div class="foot"><b>Why it matters:</b> a cheap, open top-tier model narrows the gap to closed labs.</div>
+    </div>
+    <div class="card product">
+      <div class="top"><span class="pill product">Product</span><span class="src">OpenAI · Aug 30</span></div>
+      <div class="content"><h2>OpenAI retires the DALL·E GPT</h2>
+      <p>Image generation moves fully to <b>ChatGPT Images</b> (gpt-image-1), free on every tier.</p></div>
+      <div class="foot"><b>Why it matters:</b> closes OpenAI's original image line as it consolidates on newer models.</div>
+    </div>
+  </div>
+
+  <div class="board">
+    <div class="bt"><span>Leaders · Aug 2026</span>Who's #1<br>right now</div>
+    <div class="lb"><div class="l">Coding</div><div class="v">Claude Fable 5</div><div class="n">FrontierSWE 90.0%</div></div>
+    <div class="lb"><div class="l">Reasoning</div><div class="v">GPT-5.6 Sol</div><div class="n">GPQA 94.6%</div></div>
+    <div class="lb"><div class="l">Computer use</div><div class="v">Qwen3.8 Max</div><div class="n">OSWorld 86.1%</div></div>
+  </div>
+
+  <div class="footer">
+    <span class="b">AI Daily — automated infographic</span>
+    <span>Compiled from AI-news trackers · verify before high-stakes use</span>
+  </div>
+</div>
