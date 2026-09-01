@@ -1,0 +1,130 @@
+<title>AI Frontier Report — September 1, 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #0b1220; --navy2: #131c30; --ink: #0f172a; --paper: #f4f6fb;
+    --gold: #f5b301; --muted: #64748b; --line: #e2e8f0;
+    --model: #16a34a; --model-bg: #ecfdf3; --model-ln: #bbf7d0; --model-ink: #14532d;
+    --product: #4f46e5; --product-bg: #eef2ff; --product-ln: #c7d2fe; --product-ink: #312e81;
+    --policy: #d97706; --policy-bg: #fffbeb; --policy-ln: #fde68a; --policy-ink: #7c2d12;
+    --safety: #dc2626; --safety-bg: #fef2f2; --safety-ln: #fecaca; --safety-ink: #7f1d1d;
+    --biz: #2563eb; --biz-bg: #eff6ff; --biz-ln: #bfdbfe; --biz-ink: #1e3a8a;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #7b8496; display: flex; justify-content: center; padding: 24px; -webkit-font-smoothing: antialiased; }
+  .canvas { width: 1080px; height: 1350px; background: var(--paper);
+    position: relative; overflow: hidden; display: flex; flex-direction: column; }
+
+  .header { background: linear-gradient(160deg,var(--navy),var(--navy2)); color: #fff; padding: 28px 44px 24px; }
+  .eyebrow { display: flex; justify-content: space-between; align-items: center;
+    font-size: 17px; letter-spacing: 1.5px; font-weight: 700; text-transform: uppercase; }
+  .eyebrow .k { color: #93c5fd; }
+  .eyebrow .d { color: #94a3b8; font-weight: 600; }
+  h1 { font-size: 55px; font-weight: 800; line-height: 1.06; margin-top: 13px; letter-spacing: -1px; }
+  h1 .hi { color: var(--gold); }
+  .sub { font-size: 19.5px; color: #cbd5e1; margin-top: 9px; font-weight: 500; }
+  .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 11px; margin-top: 18px; }
+  .kpi { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 10px 13px; }
+  .kpi .v { font-size: 24.5px; font-weight: 800; color: #fff; letter-spacing: -.5px; }
+  .kpi .v.g { color: #4ade80; } .kpi .v.gold { color: var(--gold); } .kpi .v.r { color: #f87171; }
+  .kpi .l { font-size: 13px; color: #9fb0c9; margin-top: 3px; font-weight: 600; }
+
+  /* Hero */
+  .hero { margin: 0 44px; background: #fff; border: 1.5px solid var(--line); border-left: 6px solid var(--safety);
+    border-radius: 14px; padding: 17px 21px; }
+  .hero .lead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .tag { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; }
+  .tag.safety { color: var(--safety-ink); background: var(--safety-bg); border: 1px solid var(--safety-ln); }
+  .lead .story-of { font-size: 13.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .lead .src { margin-left: auto; font-size: 14px; color: var(--muted); font-weight: 700; }
+  .hero h2 { font-size: 31px; font-weight: 850; color: var(--ink); line-height: 1.12; letter-spacing: -.5px; }
+  .hero p { font-size: 17px; color: #334155; line-height: 1.42; margin-top: 8px; }
+  .hero p b { color: var(--ink); }
+  .hero .trio { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 13px; }
+  .hero .trio .chip { background: var(--safety-bg); border: 1px solid var(--safety-ln); border-radius: 10px; padding: 10px 12px; }
+  .hero .trio .chip b { display: block; font-size: 14.5px; color: var(--safety-ink); font-weight: 800; }
+  .hero .trio .chip span { font-size: 12.5px; color: var(--muted); }
+  .hero .why { margin-top: 13px; padding-top: 12px; border-top: 1px dashed var(--line);
+    font-size: 16px; color: var(--muted); font-weight: 600; }
+  .hero .why b { color: var(--safety-ink); font-weight: 800; }
+
+  /* Leaderboard */
+  .board { margin: 20px 44px 0; }
+  .board .bh { font-size: 15px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .board .row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  .lb { border: 1.5px solid var(--line); border-radius: 12px; padding: 15px 17px; background: #fff; }
+  .lb .l { font-size: 13.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .lb .v { font-size: 21.5px; font-weight: 850; color: var(--ink); margin-top: 2px; letter-spacing: -.4px; }
+  .lb .n { font-size: 14px; color: var(--model); font-weight: 800; margin-top: 1px; }
+  .lb.mid { border-color: var(--model-ln); background: var(--model-bg); }
+
+  /* Secondary stories */
+  .more { margin: 20px 44px 16px; flex: 1; display: flex; flex-direction: column; }
+  .more .mh { font-size: 14.5px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .more .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 20px; flex: 1; align-content: space-between; }
+  .item { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; }
+  .dot { width: 9px; height: 9px; border-radius: 2px; transform: rotate(45deg); margin-top: 6px; }
+  .item .t { font-size: 15.5px; font-weight: 750; color: var(--ink); line-height: 1.24; }
+  .item .t .mini { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+    padding: 1px 6px; border-radius: 5px; margin-right: 6px; vertical-align: 1.5px; }
+  .item .d { font-size: 15.5px; color: #475569; line-height: 1.32; margin-top: 3px; }
+
+  .footer { background: var(--navy); color: #94a3b8; font-size: 14px; font-weight: 600;
+    padding: 12px 44px; display: flex; justify-content: space-between; align-items: center; letter-spacing: .3px; }
+  .footer .s { color: #cbd5e1; }
+</style>
+<div class="canvas">
+  <div class="header">
+    <div class="eyebrow"><span>AI Frontier Report · <span class="k">DAILY</span></span><span class="d">Tue · Sep 1, 2026</span></div>
+    <h1>The AI frontier, <span class="hi">in one page.</span></h1>
+    <div class="sub">Today's defense deals, policy shifts and the money behind them.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="v r">3M</div><div class="l">DoD GenAI.mil users</div></div>
+      <div class="kpi"><div class="v">$74B</div><div class="l">DeepSeek valuation</div></div>
+      <div class="kpi"><div class="v gold">400M</div><div class="l">MCP downloads/mo</div></div>
+      <div class="kpi"><div class="v g">90.0%</div><div class="l">Top FrontierSWE</div></div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="lead"><span class="tag safety">Safety</span><span class="story-of">Story of the day</span><span class="src">Multiple outlets · Sep 1</span></div>
+    <h2>Grok goes live on the Pentagon's GenAI.mil despite an unresolved CSAM gap</h2>
+    <p>xAI engineers reportedly told the Pentagon they found <b>no reliable fix</b> to block CSAM generation while still allowing adult content — <b>Grok for Government</b> shipped anyway to roughly 3M DoD personnel at Impact Level 5.</p>
+    <div class="trio">
+      <div class="chip"><b>~3M users</b><span>DoD personnel on GenAI.mil</span></div>
+      <div class="chip"><b>IL5 cleared</b><span>despite the flagged gap</span></div>
+      <div class="chip"><b>Sen. Warren</b><span>now demanding answers</span></div>
+    </div>
+    <div class="why"><b>Why it matters:</b> a flagged child-safety gap reached a live government deployment.</div>
+  </div>
+
+  <div class="board">
+    <div class="bh">Who leads each benchmark · late Aug 2026</div>
+    <div class="row">
+      <div class="lb mid"><div class="l">Coding</div><div class="v">Claude Fable 5</div><div class="n">FrontierSWE 90.0%</div></div>
+      <div class="lb"><div class="l">Reasoning</div><div class="v">GPT-5.6 Sol</div><div class="n">GPQA 94.6%</div></div>
+      <div class="lb"><div class="l">Computer use</div><div class="v">Qwen3.8 Max</div><div class="n">OSWorld 86.1%</div></div>
+    </div>
+  </div>
+
+  <div class="more">
+    <div class="mh">Also today</div>
+    <div class="grid">
+      <div class="item"><span class="dot" style="background:var(--policy)"></span><div><div class="t"><span class="mini" style="color:var(--policy-ink);background:var(--policy-bg)">Policy</span>Pentagon adds ChatGPT + Grok — Claude stays out</div><div class="d">Anthropic reportedly balked at guardrails barring mass surveillance &amp; autonomous-weapons use.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--policy)"></span><div><div class="t"><span class="mini" style="color:var(--policy-ink);background:var(--policy-bg)">Policy</span>EU tags ChatGPT a "search engine" under DSA</div><div class="d">~160M EU monthly users triggered systemic-risk duties; ~4 months to comply.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--biz)"></span><div><div class="t"><span class="mini" style="color:var(--biz-ink);background:var(--biz-bg)">Business</span>DeepSeek nears $7.4B raise at ~$74B</div><div class="d">Ahead of a 2027 IPO; ARR reportedly ~$500M, up from ~$50B in June.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--model)"></span><div><div class="t"><span class="mini" style="color:var(--model-ink);background:var(--model-bg)">Model</span>Alibaba previews Qwen4 via Qwen3.8-Flash-Next</div><div class="d">125B MoE activates 6B params/token; 262K context extensible to 1M.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--product)"></span><div><div class="t"><span class="mini" style="color:var(--product-ink);background:var(--product-bg)">Product</span>Anthropic's MCP passes 400M downloads/mo</div><div class="d">4x growth in a year, alongside its biggest spec revision since launch.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--biz)"></span><div><div class="t"><span class="mini" style="color:var(--biz-ink);background:var(--biz-bg)">Business</span>Clay raising at a $7B pre-money valuation</div><div class="d">Wellington-led round for the AI sales/marketing platform, up from $5B in Jan.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--model)"></span><div><div class="t"><span class="mini" style="color:var(--model-ink);background:var(--model-bg)">Model</span>Kimi K3 becomes Moonshot's sole flagship</div><div class="d">Older models retired as the coding-leaderboard model consolidates the lineup.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--biz)"></span><div><div class="t"><span class="mini" style="color:var(--biz-ink);background:var(--biz-bg)">Business</span>Fireworks AI raises $1.505B Series D</div><div class="d">Together AI adds $800M — among August's largest AI-infra rounds.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--safety)"></span><div><div class="t"><span class="mini" style="color:var(--safety-ink);background:var(--safety-bg)">Safety</span>Anthropic's Claude Mythos risk report — redacted</div><div class="d">Formal write-up published, but substantially redacted. <b>Unconfirmed</b> why.</div></div></div>
+      <div class="item"><span class="dot" style="background:var(--biz)"></span><div><div class="t"><span class="mini" style="color:var(--biz-ink);background:var(--biz-bg)">Business</span>OpenAI + Anthropic took 43% of global VC in H1</div><div class="d">~$510B in H1 2026 venture funding, a record half-year pace.</div></div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="s">AI Frontier Report — automated daily infographic</span>
+    <span>Compiled from AI-news trackers · verify before high-stakes use</span>
+  </div>
+</div>
